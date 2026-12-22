@@ -2,6 +2,19 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [AI4Science](https://github.com/ArtificialZeng/ArtificialZeng/blob/main/README.zh-CN.md)
 
+## 粮食援助、目标与发放
+
+**本仓库共 5 个专题** · 先看世界粮食计划署八国发放记录，再比较计划目标与统计口径。
+
+| 研究 | 主要发现 | 证据 |
+| --- | --- | --- |
+| [援助覆盖人数增加，发放粮食吨数减少](studies/AidVolume/README.zh-CN.md) | 世界粮食计划署在阿富汗的各类援助年度去重覆盖人数从 2024 年到 2025 年增加 **5.01%**，发放的粮食吨数却减少 **39.22%**。 | [CSV](studies/AidVolume/evidence/country_year_16rows.csv) · [离线报告](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidVolume/evidence/AidVolume.html) · [证据包 ZIP](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidVolume/AidVolume-evidence.zip) |
+| [援助总目标与粮食目标为何反向变化？](studies/AidFloor/README.zh-CN.md) | 21 份匹配的国家计划中，**18 份**的 2027 年完整目标高于 2025 年 6 月的紧急优先目标。苏丹总目标增加 29.3%，粮食安全目标减少 22.6%。 | [CSV](studies/AidFloor/evidence/AidFloor/aidfloor_paired_hnrp.csv) · [离线报告](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidFloor/evidence/AidFloor/AidFloor.html) · [证据包 ZIP](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidFloor/AidFloor-evidence.zip) |
+| [把多用途现金都算进来，能补足粮援目标吗？](studies/FoodCash/README.zh-CN.md) | 与 2025 年 6 月的紧急粮援目标相比，即便采用最宽松的现金折算假设，苏丹仍差 **357,460** 人，阿富汗仍差 **2,120,154** 人。 | [CSV](studies/FoodCash/evidence/FoodCash/foodcash_country_bounds.csv) · [离线报告](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/FoodCash/evidence/FoodCash/FoodCash.html) · [证据包 ZIP](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/FoodCash/FoodCash-evidence.zip) |
+| [苏丹的年度覆盖率 107% 衡量了什么？](studies/ScopeCheck/README.zh-CN.md) | 苏丹粮食安全与生计部门报告，2025 年覆盖人数达到目标的 **107%**。这一口径同时包括粮食援助和农业支持。 | [CSV](studies/ScopeCheck/evidence/scopecheck_sudan_indicators.csv) · [离线报告](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/ScopeCheck/evidence/ScopeCheck.html) · [证据包 ZIP](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/ScopeCheck/ScopeCheck-evidence.zip) |
+
+**延伸核查**　按优先援助目标占教育需求的比例比较，同样的四份和十二份计划相差 20.57 个百分点。 [六部门对照](studies/EducationGap/priority/priorities_sectors_summary.csv) · [逐份剔除](studies/EducationGap/priority/priorities_education_loo.csv) · [Python](studies/EducationGap/priority/analyze_priorities.py)
+
 ## 总体目标相近，教育目标相差多少
 
 16 份教育数据可比的国家人道援助计划中，总需求人数最多的四份与其余十二份，计划覆盖的总需求人数比例都在 63% 左右。教育目标按未舍入比例计算相差 **36.29 个百分点**。

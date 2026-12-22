@@ -1,0 +1,5 @@
+cohort_spec,denominator_plans,raw_below_2025_urgent,raw_below_gt_10pct,raw_below_minor_le_10pct,raw_flat_0,raw_above_minor_le_10pct,raw_above_gt_10pct,round100k_below_2025_urgent,round100k_flat_ties,below_with_consistent_hnrp_pin_rising,below_gt_10pct_with_2027_pin_ge_2025_urgent,cohort_sum_2025_6_urgent,cohort_sum_2027_full,cohort_aggregate_pct_diff
+primary_21_matched_hnrp,21,3,1,2,0,1,17,1,2,0,1,89418042,132739792,+48.45
+consistent_4file_20_hnrp_excl_OPT,20,2,1,1,0,1,17,1,1,0,1,86377424,129709792,+50.17
+leave_largest_case_out_20_excl_Afghanistan,20,2,0,2,0,1,17,0,2,0,0,76918042,122611740,+59.41
+exclude_merged_2025_myanmar_20,20,3,1,2,0,1,16,1,2,0,1,84618042,121595028,+43.70

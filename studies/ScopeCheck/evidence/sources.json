@@ -1,0 +1,65 @@
+{
+  "2025_6.xlsx": {
+    "label": "Hyper_prioritized_GHO_2025_June_HDX.xlsx",
+    "url": "https://data.humdata.org/dataset/b34f5621-359b-4d64-8398-aed4b095f882/resource/949c1e44-8058-404e-a124-5954bc63c9bb/download/hyper_prioritized_gho_2025_june_hdx.xlsx",
+    "last": "2025-07-15T08:25:59.921301",
+    "package": "global-humanitarian-overview-2025",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "owner": "OCHA HQ",
+    "sha256": "685a6d19b837f1f819bb7eb5f8d06e3fdb4ea406dbbfe3f9d243a969a18225cc"
+  },
+  "2025_7.xlsx": {
+    "label": "GHO_2025_May_June_HDX.xlsx",
+    "url": "https://data.humdata.org/dataset/b34f5621-359b-4d64-8398-aed4b095f882/resource/64375437-bfd5-46b3-bc75-a4c706c62d73/download/gho_2025_may_june_hdx.xlsx",
+    "last": "2025-07-03T12:26:15.204120",
+    "package": "global-humanitarian-overview-2025",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "owner": "OCHA HQ",
+    "sha256": "e52b63ba202efba6e9037349a9f50f1a7dca9d68f5f1c88b7e36d3856fd7557f"
+  },
+  "2025_0.xlsx": {
+    "label": "GHO_2025_December_HDX.xlsx",
+    "url": "https://data.humdata.org/dataset/b34f5621-359b-4d64-8398-aed4b095f882/resource/673a4202-c0cf-4dc2-b782-befd1ecb51a7/download/gho_2025_december_hdx.xlsx",
+    "last": "2026-01-08T10:50:45.366410",
+    "package": "global-humanitarian-overview-2025",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "owner": "OCHA HQ",
+    "sha256": "74e2c22760ad7031ce617b586f333af698b6ae8bd38e3af6d0699edec334e9f2"
+  },
+  "2025_12.xlsx": {
+    "label": "GHO_2025_annual report data.xlsx",
+    "url": "https://data.humdata.org/dataset/b34f5621-359b-4d64-8398-aed4b095f882/resource/e291add5-76d0-48ed-b12c-313a6809bff4/download/gho_2025_data_hdx.xlsx",
+    "last": "2024-12-03T11:08:05.750888",
+    "package": "global-humanitarian-overview-2025",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "owner": "OCHA HQ",
+    "sha256": "4f721d39cbd66c783c45b724dfaf9599abef94b1574427df4fee7fc2ba64365a"
+  },
+  "2026_1.xlsx": {
+    "label": "GHO_December_2026",
+    "url": "https://data.humdata.org/dataset/5beb619b-7934-419d-8a7b-3e6458590e8e/resource/866b5875-a5bd-4001-a12b-ef3edc2ceb5d/download/gho_2026_annual_report_data.xlsx",
+    "last": "2025-12-04T15:57:29.041181",
+    "package": "global-humanitarian-overview-2026",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "owner": "OCHA HQ",
+    "sha256": "8df78e247aee5a95cc16c42cfa08e3302758a4ba9b414a5051f4f8e67997870f"
+  },
+  "2026_0.xlsx": {
+    "label": "GHO_June_2026",
+    "url": "https://data.humdata.org/dataset/5beb619b-7934-419d-8a7b-3e6458590e8e/resource/0e00f31f-f7cf-4664-a91e-c4d368b5a9fa/download/plan_table_humanitarian_action_2026_cdd056d1-698b-4ce6-817a-c651b21cb155_as_on_2026-06-11.xlsx",
+    "last": "2026-06-11T11:25:21.940489",
+    "package": "global-humanitarian-overview-2026",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "owner": "OCHA HQ",
+    "sha256": "f461afa9ab05ea98db7d728898ddbfde1cd3583ba24ab72565b66251be8d7071"
+  },
+  "2027_0.xlsx": {
+    "label": "GHO_December_2027",
+    "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM10zi1SaMz_4SLZutad9Na_pjYny3Gkeqbtel7YB5U18gddAM4KPz9qnK35osLwoiMkTSjKNOE09p/pub?output=xlsx",
+    "last": "2026-12-13T08:44:10.280459",
+    "package": "global-humanitarian-overview-2027",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "owner": "OCHA HQ",
+    "sha256": "b407779fe6d045f8e53585415ad1c7059d9667fdac1ba380922123386cd397cb"
+  }
+}
