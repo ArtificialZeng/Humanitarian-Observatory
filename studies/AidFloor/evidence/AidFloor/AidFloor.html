@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AidFloor — Do 2027 Country Humanitarian Targets Fall Below June 2025 Urgent Floors?</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f0f3f7;
+  --ink: #131b26;
+  --ink-muted: #4d5b6c;
+  --border: #d5dce4;
+  --accent: #174a7e;
+  --accent-soft: #e7eff8;
+  --neg-strong: #b42318;
+  --neg-strong-bg: #fef3f2;
+  --neg-minor: #9a4a06;
+  --neg-minor-bg: #fffaeb;
+  --pos: #066946;
+  --pos-bg: #ecfdf3;
+  --warn: #6941c6;
+  --warn-bg: #f4f3ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(19, 27, 38, 0.96);
+  color: #fff;
+  border-bottom: 1px solid #2b3748;
+  padding: 10px 16px;
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+.brand-badge {
+  background: #2e6db4;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+}
+.nav-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+.nav-links a {
+  color: #d6e2f0;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.nav-links a:hover {
+  background: rgba(255,255,255,0.12);
+  text-decoration: none;
+}
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid #4c627d;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.lang-btn {
+  background: transparent;
+  color: #cbd5e1;
+  border: 0;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: #ffffff;
+  color: #131b26;
+}
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 16px 56px;
+}
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 22px 22px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(16,24,40,0.04);
+}
+.kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.32rem, 2.5vw, 1.95rem);
+  line-height: 1.25;
+}
+.hero-lead {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  color: #253243;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.kpi-card.alert {
+  background: var(--neg-strong-bg);
+  border-color: #fecdca;
+}
+.kpi-card.good {
+  background: var(--pos-bg);
+  border-color: #abefc6;
+}
+.kpi-card.warn {
+  background: var(--warn-bg);
+  border-color: #d9d6fe;
+}
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.kpi-val {
+  font-size: 1.38rem;
+  font-weight: 800;
+  font-family: var(--mono);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.kpi-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.guardrails {
+  background: #fffcf5;
+  border: 1px solid #fedf89;
+  border-left: 4px solid #dc6803;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 0.85rem;
+}
+.guardrails-title {
+  font-weight: 700;
+  color: #93370d;
+  margin-bottom: 6px;
+}
+.guardrails ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.guardrails li {
+  margin-bottom: 4px;
+}
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.section h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+.section-desc {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 12px;
+}
+.spot-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fafbfc;
+}
+.spot-card h3 {
+  margin: 4px 0 8px;
+  font-size: 1rem;
+}
+.spot-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #2c3a4b;
+}
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+.pill-neg-strong { background: var(--neg-strong-bg); color: var(--neg-strong); border: 1px solid #fda29b; }
+.pill-neg-minor { background: var(--neg-minor-bg); color: var(--neg-minor); border: 1px solid #fec84b; }
+.pill-pos { background: var(--pos-bg); color: var(--pos); border: 1px solid #6ce9a6; }
+.pill-neutral { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+.pill-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #bdb4fe; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.search-input, .select-input {
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-family: var(--sans);
+  background: #fff;
+  color: var(--ink);
+}
+.search-input { min-width: 210px; flex: 1 1 210px; max-width: 340px; }
+.filter-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.inspector-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .inspector-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.chart-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fcfcfd;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.bar-row {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+}
+.bar-row:hover {
+  background: #f0f5fb;
+}
+.bar-row.selected {
+  background: var(--accent-soft);
+  border-color: #9dc0e6;
+}
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.82rem;
+  margin-bottom: 3px;
+  gap: 6px;
+}
+.bar-name { font-weight: 700; }
+.bar-metric { font-family: var(--mono); font-size: 0.77rem; }
+.bar-track {
+  position: relative;
+  height: 14px;
+  background: #e9eef4;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #dbe4ee;
+}
+.bar-2027 {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: 10px;
+  border-radius: 3px;
+}
+.bar-marker-urgent {
+  position: absolute;
+  top: 0;
+  width: 2.5px;
+  height: 14px;
+  background: #111827;
+  z-index: 3;
+}
+.detail-panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px;
+  background: #ffffff;
+}
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.detail-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+}
+.metric-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mini-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.mini-lbl {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.mini-val {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.coord-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+.coord-box code {
+  font-family: var(--mono);
+  background: #e8eef5;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.77rem;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e9f0;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #1e293b;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+td.num, th.num {
+  text-align: right;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+tr:hover td {
+  background: #f8fbff;
+}
+tr.clickable-row {
+  cursor: pointer;
+}
+.mono { font-family: var(--mono); }
+.muted { color: var(--ink-muted); }
+.small-note {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+.footer {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-top: 24px;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">OCHA GHO 2025–2027</span>
+      <span id="brandTitle">AidFloor Data Investigation</span>
+    </div>
+    <div class="nav-controls">
+      <nav class="nav-links">
+        <a href="#inspector" id="navInspector">Country Inspector</a>
+        <a href="#cohorts" id="navCohorts">Denominators</a>
+        <a href="#paired" id="navPaired">21 HNRPs</a>
+        <a href="#sectors" id="navSectors">4 Core Sectors</a>
+        <a href="#exclusions" id="navExclusions">Exclusions (50)</a>
+        <a href="#sources" id="navSources">Sources</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="btnZh" onclick="setLang('zh')">简中</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="top">
+    <div class="kicker" id="heroKicker">Public-Interest Humanitarian Data Audit • Strict Country-HNRP Pairing</div>
+    <h1 id="heroTitle">Only 1 of 21 Country Humanitarian Plans (Afghanistan) Sets Its 2027 Full Target Substantially Below Its June 2025 Emergency Floor—While 4 of 14 Food Security Clusters Drop Over 13% Below Theirs</h1>
+    <p class="hero-lead" id="heroLead"></p>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="guardrails">
+      <div class="guardrails-title" id="guardTitle">Strict Methodological Boundaries & What These Numbers Do Not Mean</div>
+      <ul id="guardList"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="spotlights">
+    <h2 id="spotTitle">Key Findings, Strongest Counterexamples & Most Easily Misread Cases</h2>
+    <p class="section-desc" id="spotDesc"></p>
+    <div class="spotlight-grid" id="spotGrid"></div>
+  </section>
+
+  <section class="section" id="inspector">
+    <h2 id="inspTitle">Interactive Country Inspector: Targets, Asynchronous Need (PIN) & Workbook Row Locator</h2>
+    <p class="section-desc" id="inspDesc"></p>
+
+    <div class="filter-bar">
+      <input type="search" id="countrySearch" class="search-input" placeholder="Search country (e.g. Afghanistan, Sudan, OPT)..." oninput="renderChartAndTable()">
+      <button type="button" class="filter-btn active" data-filter="ALL" onclick="setPlanFilter('ALL')" id="fltAll">All Matched HNRPs (21)</button>
+      <button type="button" class="filter-btn" data-filter="BELOW" onclick="setPlanFilter('BELOW')" id="fltBelow">Raw Below 2025 Urgent (3)</button>
+      <button type="button" class="filter-btn" data-filter="GT10_BELOW" onclick="setPlanFilter('GT10_BELOW')" id="fltGt10">Substantial &gt;10% Below (1)</button>
+      <button type="button" class="filter-btn" data-filter="MASKED" onclick="setPlanFilter('MASKED')" id="fltMasked">2026→27 Rebound Masks 2025→27 Cut (6)</button>
+      <button type="button" class="filter-btn" data-filter="FOOD_BELOW" onclick="setPlanFilter('FOOD_BELOW')" id="fltFood">Food Security Below 2025 Urgent (4)</button>
+    </div>
+
+    <div class="inspector-layout">
+      <div class="chart-box">
+        <div class="chart-legend" id="chartLegend"></div>
+        <div id="barList"></div>
+      </div>
+      <div class="detail-panel" id="detailPanel"></div>
+    </div>
+  </section>
+
+  <section class="section" id="cohorts">
+    <h2 id="cohortTitle">Denominator & Sensitivity Checks: Precision, Leave-Largest-Out & Plan-Type Consistency</h2>
+    <p class="section-desc" id="cohortDesc"></p>
+    <div class="table-wrap">
+      <table id="cohortTable"></table>
+    </div>
+  </section>
+
+  <section class="section" id="paired">
+    <h2 id="pairedTitle">Complete Paired Country-HNRP Ledger (21 Plans)</h2>
+    <p class="section-desc" id="pairedDesc"></p>
+    <div class="table-wrap">
+      <table id="pairedTable"></table>
+    </div>
+    <div class="small-note" id="pairedFoot"></div>
+  </section>
+
+  <section class="section" id="sectors">
+    <h2 id="sectorTitle">Independent Core Sector Pairing: Food Security, Nutrition, Health & Education (Never Summed)</h2>
+    <p class="section-desc" id="sectorDesc"></p>
+    <div class="filter-bar">
+      <select id="sectorSelect" class="select-input" onchange="renderSectorTable()">
+        <option value="ALL">All 4 Core Sectors (84 slots / 55 matched)</option>
+        <option value="Food Security">Food Security (14 matched / 4 below)</option>
+        <option value="Nutrition">Nutrition (13 matched / 1 below)</option>
+        <option value="Health">Health (14 matched / 2 below)</option>
+        <option value="Education">Education (14 matched / 3 below)</option>
+      </select>
+      <select id="sectorStatusSelect" class="select-input" onchange="renderSectorTable()">
+        <option value="MATCHED_ONLY">Matched Pairs Only (55)</option>
+        <option value="BELOW_ONLY">Below June 2025 Urgent Floor (10)</option>
+        <option value="ALL_84">All 84 Country × Sector Slots (incl. 29 unmatched/missing)</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="sectorTable"></table>
+    </div>
+  </section>
+
+  <section class="section" id="exclusions">
+    <h2 id="exclTitle">Excluded, Unmatched, Merged & Plan-Type Changed Rows (50 Audit Entries)</h2>
+    <p class="section-desc" id="exclDesc"></p>
+    <div class="filter-bar">
+      <input type="search" id="exclSearch" class="search-input" placeholder="Filter exclusions by country, file, or category..." oninput="renderExclTable()">
+      <select id="exclFileSelect" class="select-input" onchange="renderExclTable()">
+        <option value="ALL">All 4 Workbooks (50)</option>
+        <option value="2025_6.xlsx">2025_6.xlsx (15)</option>
+        <option value="2027_0.xlsx">2027_0.xlsx (7)</option>
+        <option value="2025_12.xlsx">2025_12.xlsx (18)</option>
+        <option value="2026_1.xlsx">2026_1.xlsx (10)</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="exclTable"></table>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <h2 id="srcTitle">Verified OCHA Workbooks, Statistical Periods vs. File Dates & Attribution</h2>
+    <p class="section-desc" id="srcDesc"></p>
+    <div class="table-wrap">
+      <table id="srcTable"></table>
+    </div>
+  </section>
+
+  <footer class="footer" id="footerNote"></footer>
+</main>
+
+<script>
+const DATA = {"paired":[{"country":"Afghanistan","region_2027":"ROAP","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row2","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row2","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row2","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row2","targeted_2025_full":16790412,"prioritized_2025_6_urgent":12500000,"targeted_2026_full":17600000,"prioritized_2026":3900000,"targeted_2027_full":10128052,"prioritized_2027":7302431,"diff_2027full_minus_2025urgent":-2371948,"ratio_2027full_to_2025urgent":0.8102,"pct_diff_2027full_vs_2025urgent":-18.98,"direction_raw":"BELOW_2025_URGENT","magnitude_tier_raw":"BELOW_GT_10PCT","diff_round_100k":-2400000,"pct_diff_round_100k":-19.2,"magnitude_tier_round_100k":"BELOW_GT_10PCT","pct_diff_2026full_to_2027full":-42.45,"pct_diff_2025full_to_2027full":-39.68,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":22900000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row2(HNRP,Dec2024)","pin_2025_dec2025_async":22887726,"pin_2026_dec2025":22000000,"pin_2027_dec2026":16263922,"pin_chg_2027_vs_dec2024_pct":-28.98,"pin_chg_2027_vs_dec2025_pct":-28.94,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":1628237597,"req_usd_2027_full":1643818001,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-28.9%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"阿富汗"},{"country":"Burkina Faso","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row11","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row3","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row3","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row3","targeted_2025_full":3672506,"prioritized_2025_6_urgent":1200000,"targeted_2026_full":3100000,"prioritized_2026":1600000,"targeted_2027_full":2143805,"prioritized_2027":1235448,"diff_2027full_minus_2025urgent":943805,"ratio_2027full_to_2025urgent":1.7865,"pct_diff_2027full_vs_2025urgent":78.65,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":900000,"pct_diff_round_100k":75,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":-30.84,"pct_diff_2025full_to_2027full":-41.63,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":5915136,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row3(HNRP,Dec2024)","pin_2025_dec2025_async":5915136,"pin_2026_dec2025":4400000,"pin_2027_dec2026":3672653,"pin_chg_2027_vs_dec2024_pct":-37.91,"pin_chg_2027_vs_dec2025_pct":-37.91,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":279531892,"req_usd_2027_full":537910352,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-37.9%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"布基纳法索"},{"country":"Cameroon","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row23","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row4","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row4","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row4","targeted_2025_full":2100146,"prioritized_2025_6_urgent":1300000,"targeted_2026_full":1800000,"prioritized_2026":1000000,"targeted_2027_full":1875467,"prioritized_2027":1300944,"diff_2027full_minus_2025urgent":575467,"ratio_2027full_to_2025urgent":1.4427,"pct_diff_2027full_vs_2025urgent":44.27,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":600000,"pct_diff_round_100k":46.15,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":4.19,"pct_diff_2025full_to_2027full":-10.7,"rebound_26_27_masks_25_27_cut":"YES","pin_2025_dec2024_async":3300000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row4(HNRP,Dec2024)","pin_2025_dec2025_async":3322058,"pin_2026_dec2025":2900000,"pin_2027_dec2026":2637687,"pin_chg_2027_vs_dec2024_pct":-20.07,"pin_chg_2027_vs_dec2025_pct":-20.6,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":242600000,"req_usd_2027_full":326211464,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-20.6%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"喀麦隆"},{"country":"Central African Republic","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row34","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row5","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row5","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row5","targeted_2025_full":1772631,"prioritized_2025_6_urgent":1200000,"targeted_2026_full":1300000,"prioritized_2026":932200,"targeted_2027_full":1189232,"prioritized_2027":538366,"diff_2027full_minus_2025urgent":-10768,"ratio_2027full_to_2025urgent":0.991,"pct_diff_2027full_vs_2025urgent":-0.9,"direction_raw":"BELOW_2025_URGENT","magnitude_tier_raw":"BELOW_MINOR_LE_10PCT","diff_round_100k":0,"pct_diff_round_100k":0,"magnitude_tier_round_100k":"FLAT_EXACT_0","pct_diff_2026full_to_2027full":-8.52,"pct_diff_2025full_to_2027full":-32.91,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":2400000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row5(HNRP,Dec2024)","pin_2025_dec2025_async":2440338,"pin_2026_dec2025":2300000,"pin_2027_dec2026":1908185,"pin_chg_2027_vs_dec2024_pct":-20.49,"pin_chg_2027_vs_dec2025_pct":-21.81,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":208334063,"req_usd_2027_full":277661593,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-21.8%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"中非共和国"},{"country":"Chad","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row47","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row6","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row6","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row6","targeted_2025_full":5475571,"prioritized_2025_6_urgent":2800000,"targeted_2026_full":2900000,"prioritized_2026":1500000,"targeted_2027_full":3543029,"prioritized_2027":1521912,"diff_2027full_minus_2025urgent":743029,"ratio_2027full_to_2025urgent":1.2654,"pct_diff_2027full_vs_2025urgent":26.54,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":700000,"pct_diff_round_100k":25,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":22.17,"pct_diff_2025full_to_2027full":-35.29,"rebound_26_27_masks_25_27_cut":"YES","pin_2025_dec2024_async":7800000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row6(HNRP,Dec2024)","pin_2025_dec2025_async":7049226,"pin_2026_dec2025":4000000,"pin_2027_dec2026":5371067,"pin_chg_2027_vs_dec2024_pct":-31.14,"pin_chg_2027_vs_dec2025_pct":-23.81,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":835741935,"req_usd_2027_full":997045562,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-23.8%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"乍得"},{"country":"Colombia","region_2027":"ROLAC","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row59","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row7","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row7","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row7","targeted_2025_full":1991880,"prioritized_2025_6_urgent":1200000,"targeted_2026_full":2600000,"prioritized_2026":2600000,"targeted_2027_full":3243590,"prioritized_2027":1840159,"diff_2027full_minus_2025urgent":2043590,"ratio_2027full_to_2025urgent":2.703,"pct_diff_2027full_vs_2025urgent":170.3,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":2000000,"pct_diff_round_100k":166.67,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":24.75,"pct_diff_2025full_to_2027full":62.84,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":9000000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row7(HNRP,Dec2024)","pin_2025_dec2025_async":9053352,"pin_2026_dec2025":6900000,"pin_2027_dec2026":7841514,"pin_chg_2027_vs_dec2024_pct":-12.87,"pin_chg_2027_vs_dec2025_pct":-13.39,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":177000000,"req_usd_2027_full":600973215,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(-13.4%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"哥伦比亚"},{"country":"Democratic Republic of the Congo","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row60","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row9","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row8","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row8","targeted_2025_full":10988449,"prioritized_2025_6_urgent":6790000,"targeted_2026_full":7300000,"prioritized_2026":4700000,"targeted_2027_full":13011693,"prioritized_2027":9127201,"diff_2027full_minus_2025urgent":6221693,"ratio_2027full_to_2025urgent":1.9163,"pct_diff_2027full_vs_2025urgent":91.63,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":6200000,"pct_diff_round_100k":91.18,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":78.24,"pct_diff_2025full_to_2027full":18.41,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":21200000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row8(HNRP,Dec2024)","pin_2025_dec2025_async":21241767,"pin_2026_dec2025":14900000,"pin_2027_dec2026":22284071,"pin_chg_2027_vs_dec2024_pct":5.11,"pin_chg_2027_vs_dec2025_pct":4.91,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":1251000000,"req_usd_2027_full":2624810512,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(+4.9%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"刚果民主共和国"},{"country":"Haiti","region_2027":"ROLAC","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row76","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row10","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row9","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row11","targeted_2025_full":3941924,"prioritized_2025_6_urgent":3880000,"targeted_2026_full":4200000,"prioritized_2026":3600000,"targeted_2027_full":5393980,"prioritized_2027":4489049,"diff_2027full_minus_2025urgent":1513980,"ratio_2027full_to_2025urgent":1.3902,"pct_diff_2027full_vs_2025urgent":39.02,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":1500000,"pct_diff_round_100k":38.46,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":28.43,"pct_diff_2025full_to_2027full":36.84,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":6000000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row12(HNRP,Dec2024)","pin_2025_dec2025_async":5986456,"pin_2026_dec2025":6400000,"pin_2027_dec2026":6462107,"pin_chg_2027_vs_dec2024_pct":7.7,"pin_chg_2027_vs_dec2025_pct":7.95,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":751600000,"req_usd_2027_full":880327426,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(+7.9%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"海地"},{"country":"Mali","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row89","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row12","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row10","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row13","targeted_2025_full":4709012,"prioritized_2025_6_urgent":2100000,"targeted_2026_full":3800000,"prioritized_2026":2000000,"targeted_2027_full":2901261,"prioritized_2027":2232364,"diff_2027full_minus_2025urgent":801261,"ratio_2027full_to_2025urgent":1.3816,"pct_diff_2027full_vs_2025urgent":38.16,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":800000,"pct_diff_round_100k":38.1,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":-23.65,"pct_diff_2025full_to_2027full":-38.39,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":5900000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row14(HNRP,Dec2024)","pin_2025_dec2025_async":6431534,"pin_2026_dec2025":5100000,"pin_2027_dec2026":5010239,"pin_chg_2027_vs_dec2024_pct":-15.08,"pin_chg_2027_vs_dec2025_pct":-22.1,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":285500000,"req_usd_2027_full":583706728,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-22.1%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"马里"},{"country":"Mozambique","region_2027":"ROSEA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row100","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row13","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row11","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row14","targeted_2025_full":1097096,"prioritized_2025_6_urgent":317000,"targeted_2026_full":1125955,"prioritized_2026":919494,"targeted_2027_full":2246762,"prioritized_2027":1076797,"diff_2027full_minus_2025urgent":1929762,"ratio_2027full_to_2025urgent":7.0876,"pct_diff_2027full_vs_2025urgent":608.76,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":1900000,"pct_diff_round_100k":633.33,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":99.54,"pct_diff_2025full_to_2027full":104.79,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":null,"pin_2025_dec2024_source":"EXCLUDED_TYPE_MISMATCH(HRNP + FA in 2025_12 Row 15)","pin_2025_dec2025_async":1305029,"pin_2026_dec2025":1628468,"pin_2027_dec2026":2962846,"pin_chg_2027_vs_dec2024_pct":null,"pin_chg_2027_vs_dec2025_pct":127.03,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":125600000,"req_usd_2027_full":517962419,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(+127.0%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"莫桑比克"},{"country":"Myanmar","region_2027":"ROAP","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row112","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row14","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row12","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"REVISED_IN_DEC2025_Row15(Tgt:5525241,Prio:3641317)","targeted_2025_full":6658134,"prioritized_2025_6_urgent":4800000,"targeted_2026_full":4900000,"prioritized_2026":2600000,"targeted_2027_full":11144764,"prioritized_2027":7485508,"diff_2027full_minus_2025urgent":6344764,"ratio_2027full_to_2025urgent":2.3218,"pct_diff_2027full_vs_2025urgent":132.18,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":6300000,"pct_diff_round_100k":131.25,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":127.44,"pct_diff_2025full_to_2027full":67.39,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":19900000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row16(HNRP,Dec2024)","pin_2025_dec2025_async":19902649,"pin_2026_dec2025":16200000,"pin_2027_dec2026":14804030,"pin_chg_2027_vs_dec2024_pct":-25.61,"pin_chg_2027_vs_dec2025_pct":-25.62,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":966515932,"req_usd_2027_full":1973919058,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-25.6%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"缅甸"},{"country":"Niger","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row124","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row15","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row13","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"REVISED_IN_DEC2025_Row16(Tgt:2132111,Prio:1600000)","targeted_2025_full":2100000,"prioritized_2025_6_urgent":1600000,"targeted_2026_full":1600000,"prioritized_2026":null,"targeted_2027_full":2073327,"prioritized_2027":765755,"diff_2027full_minus_2025urgent":473327,"ratio_2027full_to_2025urgent":1.2958,"pct_diff_2027full_vs_2025urgent":29.58,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":500000,"pct_diff_round_100k":31.25,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":29.58,"pct_diff_2025full_to_2027full":-1.27,"rebound_26_27_masks_25_27_cut":"YES","pin_2025_dec2024_async":2700000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row17(HNRP,Dec2024)","pin_2025_dec2025_async":2580329,"pin_2026_dec2025":2600000,"pin_2027_dec2026":2957572,"pin_chg_2027_vs_dec2024_pct":9.54,"pin_chg_2027_vs_dec2025_pct":14.62,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":485437300,"req_usd_2027_full":706166652,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(+14.6%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"尼日尔"},{"country":"Nigeria","region_2027":"ROWCA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row135","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row16","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row14","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"REVISED_IN_DEC2025_Row17(Tgt:3584107,Prio:2000000)","targeted_2025_full":3600000,"prioritized_2025_6_urgent":2000000,"targeted_2026_full":2500000,"prioritized_2026":2500000,"targeted_2027_full":2527178,"prioritized_2027":2527178,"diff_2027full_minus_2025urgent":527178,"ratio_2027full_to_2025urgent":1.2636,"pct_diff_2027full_vs_2025urgent":26.36,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":500000,"pct_diff_round_100k":25,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":1.09,"pct_diff_2025full_to_2027full":-29.8,"rebound_26_27_masks_25_27_cut":"YES","pin_2025_dec2024_async":7800000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row18(HNRP,Dec2024)","pin_2025_dec2025_async":7847048,"pin_2026_dec2025":5900000,"pin_2027_dec2026":5929291,"pin_chg_2027_vs_dec2024_pct":-23.98,"pin_chg_2027_vs_dec2025_pct":-24.44,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":298000000,"req_usd_2027_full":129099856,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-24.4%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"尼日利亚"},{"country":"Occupied Palestinian Territory","region_2027":"ROMENA","consistent_hnrp_all_4_files":"NO_FA_IN_25_12_AND_26_1","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row148","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row17","src_2026_1_loc":"NOT_HNRP_IN_2026_1","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"TYPED_FA_IN_2026_1_2025plans_Row31(exact_same_Tgt_Prio=3040618)","targeted_2025_full":3040618,"prioritized_2025_6_urgent":3040618,"targeted_2026_full":null,"prioritized_2026":null,"targeted_2027_full":3030000,"prioritized_2027":3030000,"diff_2027full_minus_2025urgent":-10618,"ratio_2027full_to_2025urgent":0.9965,"pct_diff_2027full_vs_2025urgent":-0.35,"direction_raw":"BELOW_2025_URGENT","magnitude_tier_raw":"BELOW_MINOR_LE_10PCT","diff_round_100k":0,"pct_diff_round_100k":0,"magnitude_tier_round_100k":"FLAT_EXACT_0","pct_diff_2026full_to_2027full":null,"pct_diff_2025full_to_2027full":-0.35,"rebound_26_27_masks_25_27_cut":"NA_NO_2026_HNRP","pin_2025_dec2024_async":null,"pin_2025_dec2024_source":"EXCLUDED_TYPE_MISMATCH(FA in 2025_12 Row 29)","pin_2025_dec2025_async":null,"pin_2026_dec2025":null,"pin_2027_dec2026":3818458,"pin_chg_2027_vs_dec2024_pct":null,"pin_chg_2027_vs_dec2025_pct":null,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":4073058682,"req_usd_2027_full":4591277635,"geographic_and_scope_note":"NO_CONSISTENT_HNRP_2025_PIN(typed_FA_in_2025_12_and_2026_1;geographic_scope_UNKNOWN_from_summary_tables)","country_zh":"巴勒斯坦被占领土"},{"country":"Somalia","region_2027":"ROSEA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row150","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row19","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row15","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row18","targeted_2025_full":4571657,"prioritized_2025_6_urgent":1300000,"targeted_2026_full":2400000,"prioritized_2026":1600000,"targeted_2027_full":4095548,"prioritized_2027":3384680,"diff_2027full_minus_2025urgent":2795548,"ratio_2027full_to_2025urgent":3.1504,"pct_diff_2027full_vs_2025urgent":215.04,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":2800000,"pct_diff_round_100k":215.38,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":70.65,"pct_diff_2025full_to_2027full":-10.41,"rebound_26_27_masks_25_27_cut":"YES","pin_2025_dec2024_async":5980000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row19(HNRP,Dec2024)","pin_2025_dec2025_async":5979741,"pin_2026_dec2025":4800000,"pin_2027_dec2026":5754238,"pin_chg_2027_vs_dec2024_pct":-3.78,"pin_chg_2027_vs_dec2025_pct":-3.77,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":367000000,"req_usd_2027_full":1400000000,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(-3.8%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"索马里"},{"country":"South Sudan","region_2027":"ROSEA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row162","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row20","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row16","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row19","targeted_2025_full":5386982,"prioritized_2025_6_urgent":2900000,"targeted_2026_full":4300000,"prioritized_2026":4100000,"targeted_2027_full":7470093,"prioritized_2027":6311006,"diff_2027full_minus_2025urgent":4570093,"ratio_2027full_to_2025urgent":2.5759,"pct_diff_2027full_vs_2025urgent":157.59,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":4600000,"pct_diff_round_100k":158.62,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":73.72,"pct_diff_2025full_to_2027full":38.67,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":9300000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row20(HNRP,Dec2024)","pin_2025_dec2025_async":9290088,"pin_2026_dec2025":10000000,"pin_2027_dec2026":11710130,"pin_chg_2027_vs_dec2024_pct":25.92,"pin_chg_2027_vs_dec2025_pct":26.05,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":1027888054,"req_usd_2027_full":1900115629,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(+26.0%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"南苏丹"},{"country":"Sudan","region_2027":"ROSEA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row175","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row21","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row17","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row20","targeted_2025_full":20934770,"prioritized_2025_6_urgent":18000000,"targeted_2026_full":20419163,"prioritized_2026":13965846,"targeted_2027_full":23274744,"prioritized_2027":18160927,"diff_2027full_minus_2025urgent":5274744,"ratio_2027full_to_2025urgent":1.293,"pct_diff_2027full_vs_2025urgent":29.3,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":5300000,"pct_diff_round_100k":29.44,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":13.98,"pct_diff_2025full_to_2027full":11.18,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":30400000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row21(HNRP,Dec2024)","pin_2025_dec2025_async":30440770,"pin_2026_dec2025":33700000,"pin_2027_dec2026":34252469,"pin_chg_2027_vs_dec2024_pct":12.67,"pin_chg_2027_vs_dec2025_pct":12.52,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":3010325065,"req_usd_2027_full":3303159318,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(+12.5%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"苏丹"},{"country":"Syrian Arab Republic","region_2027":"ROMENA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row189","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row22","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row18","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"REVISED_IN_DEC2025_Row21(Tgt:10301201,Prio:7983424)","targeted_2025_full":7983424,"prioritized_2025_6_urgent":7983424,"targeted_2026_full":10300000,"prioritized_2026":8200000,"targeted_2027_full":8561766,"prioritized_2027":4284473,"diff_2027full_minus_2025urgent":578342,"ratio_2027full_to_2025urgent":1.0724,"pct_diff_2027full_vs_2025urgent":7.24,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_MINOR_LE_10PCT","diff_round_100k":600000,"pct_diff_round_100k":7.5,"magnitude_tier_round_100k":"ABOVE_MINOR_LE_10PCT","pct_diff_2026full_to_2027full":-16.88,"pct_diff_2025full_to_2027full":7.24,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":16661471,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row22(HNRP,Dec2024)","pin_2025_dec2025_async":16471143,"pin_2026_dec2025":16500000,"pin_2027_dec2026":15598267,"pin_chg_2027_vs_dec2024_pct":-6.38,"pin_chg_2027_vs_dec2025_pct":-5.3,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":2003205834,"req_usd_2027_full":2922184830,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(-5.3%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"叙利亚"},{"country":"Ukraine","region_2027":"EUROPE","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row190","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row23","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row19","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row22","targeted_2025_full":6016366,"prioritized_2025_6_urgent":4800000,"targeted_2026_full":4120000,"prioritized_2026":3580000,"targeted_2027_full":5775000,"prioritized_2027":4368653,"diff_2027full_minus_2025urgent":975000,"ratio_2027full_to_2025urgent":1.2031,"pct_diff_2027full_vs_2025urgent":20.31,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":1000000,"pct_diff_round_100k":20.83,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":40.17,"pct_diff_2025full_to_2027full":-4.01,"rebound_26_27_masks_25_27_cut":"YES","pin_2025_dec2024_async":12700000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row23(HNRP,Dec2024)","pin_2025_dec2025_async":12708866,"pin_2026_dec2025":10800000,"pin_2027_dec2026":8415000,"pin_chg_2027_vs_dec2024_pct":-33.74,"pin_chg_2027_vs_dec2025_pct":-33.79,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":1754800000,"req_usd_2027_full":2672566760,"geographic_and_scope_note":"PIN_SHIFT_GE_20PCT(-33.8%_vs_Dec2025;subnational_geographic_scope_change_UNKNOWN_from_summary_tables)","country_zh":"乌克兰"},{"country":"Venezuela","region_2027":"ROLAC","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row202","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row24","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row20","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"REVISED_IN_DEC2025_Row23(Tgt:5125664,Prio:907000)","targeted_2025_full":5100000,"prioritized_2025_6_urgent":907000,"targeted_2026_full":5400000,"prioritized_2026":900000,"targeted_2027_full":5500000,"prioritized_2027":1359082,"diff_2027full_minus_2025urgent":4593000,"ratio_2027full_to_2025urgent":6.0639,"pct_diff_2027full_vs_2025urgent":506.39,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":4600000,"pct_diff_round_100k":511.11,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":1.85,"pct_diff_2025full_to_2027full":7.84,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":7600000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row24(HNRP,Dec2024)","pin_2025_dec2025_async":7943720,"pin_2026_dec2025":7900000,"pin_2027_dec2026":7943720,"pin_chg_2027_vs_dec2024_pct":4.52,"pin_chg_2027_vs_dec2025_pct":0,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":183618046,"req_usd_2027_full":931304121,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(+0.0%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"委内瑞拉"},{"country":"Yemen","region_2027":"ROMENA","consistent_hnrp_all_4_files":"YES","src_2025_6_loc":"2025_6.xlsx!'Hyper-prioritized by country'!Row212","src_2027_0_loc":"2027_0.xlsx!'2027 plans'!Row25","src_2026_1_loc":"2026_1.xlsx!'2026 plans'!Row21","norm_note_2025_6":"exact_raw","norm_note_2027_0":"exact_raw","xcheck_2025_6_vs_2026_1_2025plans":"EXACT_MATCH_2026_1_2025plans_Row24","targeted_2025_full":10527030,"prioritized_2025_6_urgent":8800000,"targeted_2026_full":10500000,"prioritized_2026":8800000,"targeted_2027_full":13610501,"prioritized_2027":11591138,"diff_2027full_minus_2025urgent":4810501,"ratio_2027full_to_2025urgent":1.5466,"pct_diff_2027full_vs_2025urgent":54.66,"direction_raw":"ABOVE_2025_URGENT","magnitude_tier_raw":"ABOVE_GT_10PCT","diff_round_100k":4800000,"pct_diff_round_100k":54.55,"magnitude_tier_round_100k":"ABOVE_GT_10PCT","pct_diff_2026full_to_2027full":29.62,"pct_diff_2025full_to_2027full":29.29,"rebound_26_27_masks_25_27_cut":"NO","pin_2025_dec2024_async":19540000,"pin_2025_dec2024_source":"2025_12.xlsx!'2025 overview'!Row25(HNRP,Dec2024)","pin_2025_dec2025_async":19540217,"pin_2026_dec2025":23100000,"pin_2027_dec2026":21687955,"pin_chg_2027_vs_dec2024_pct":10.99,"pin_chg_2027_vs_dec2025_pct":10.99,"pin_2027_ge_2025_urgent":"YES","req_usd_2025_6_urgent":1420000000,"req_usd_2027_full":2376320980,"geographic_and_scope_note":"MODERATE_PIN_SHIFT(+11.0%_vs_Dec2025;subnational_scope_continuity_UNKNOWN_from_summary_tables)","country_zh":"也门"}],"sectors":[{"country":"Afghanistan","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":4,"src_2027_0_row":3,"sector_targeted_2025_full":14199016,"sector_prioritized_2025_6_urgent":10500000,"sector_pin_2027":13568706,"sector_targeted_2027_full":7967189,"sector_prioritized_2027":5765412,"diff_2027full_minus_2025urgent":-2532811,"ratio_2027full_to_2025urgent":0.7588,"pct_diff_2027full_vs_2025urgent":-24.12,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-18.98,"country_zh":"阿富汗","sector_zh":"粮食安全"},{"country":"Afghanistan","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":6,"src_2027_0_row":6,"sector_targeted_2025_full":5977574,"sector_prioritized_2025_6_urgent":4900000,"sector_pin_2027":5845622,"sector_targeted_2027_full":4095247,"sector_prioritized_2027":2081734,"diff_2027full_minus_2025urgent":-804753,"ratio_2027full_to_2025urgent":0.8358,"pct_diff_2027full_vs_2025urgent":-16.42,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-18.98,"country_zh":"阿富汗","sector_zh":"营养"},{"country":"Afghanistan","sector":"Health","pair_status":"MATCHED","src_2025_6_row":5,"src_2027_0_row":4,"sector_targeted_2025_full":9253429,"sector_prioritized_2025_6_urgent":4800000,"sector_pin_2027":13825568,"sector_targeted_2027_full":6453233,"sector_prioritized_2027":5841525,"diff_2027full_minus_2025urgent":1653233,"ratio_2027full_to_2025urgent":1.3444,"pct_diff_2027full_vs_2025urgent":34.44,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-18.98,"country_zh":"阿富汗","sector_zh":"健康（卫生）"},{"country":"Afghanistan","sector":"Education","pair_status":"MATCHED","src_2025_6_row":3,"src_2027_0_row":2,"sector_targeted_2025_full":831329,"sector_prioritized_2025_6_urgent":665100,"sector_pin_2027":6240752,"sector_targeted_2027_full":742329,"sector_prioritized_2027":742329,"diff_2027full_minus_2025urgent":77229,"ratio_2027full_to_2025urgent":1.1161,"pct_diff_2027full_vs_2025urgent":11.61,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-18.98,"country_zh":"阿富汗","sector_zh":"教育"},{"country":"Burkina Faso","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":15,"src_2027_0_row":15,"sector_targeted_2025_full":2147547,"sector_prioritized_2025_6_urgent":1200000,"sector_pin_2027":1392709,"sector_targeted_2027_full":1041826,"sector_prioritized_2027":690941,"diff_2027full_minus_2025urgent":-158174,"ratio_2027full_to_2025urgent":0.8682,"pct_diff_2027full_vs_2025urgent":-13.18,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":78.65,"country_zh":"布基纳法索","sector_zh":"粮食安全"},{"country":"Burkina Faso","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":18,"src_2027_0_row":17,"sector_targeted_2025_full":633652,"sector_prioritized_2025_6_urgent":151000,"sector_pin_2027":1136416,"sector_targeted_2027_full":554287,"sector_prioritized_2027":219932,"diff_2027full_minus_2025urgent":403287,"ratio_2027full_to_2025urgent":3.6708,"pct_diff_2027full_vs_2025urgent":267.08,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":78.65,"country_zh":"布基纳法索","sector_zh":"营养"},{"country":"Burkina Faso","sector":"Health","pair_status":"MATCHED","src_2025_6_row":16,"src_2027_0_row":16,"sector_targeted_2025_full":1341425,"sector_prioritized_2025_6_urgent":416000,"sector_pin_2027":1817938,"sector_targeted_2027_full":1210068,"sector_prioritized_2027":815582,"diff_2027full_minus_2025urgent":794068,"ratio_2027full_to_2025urgent":2.9088,"pct_diff_2027full_vs_2025urgent":190.88,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":78.65,"country_zh":"布基纳法索","sector_zh":"健康（卫生）"},{"country":"Burkina Faso","sector":"Education","pair_status":"MATCHED","src_2025_6_row":14,"src_2027_0_row":14,"sector_targeted_2025_full":829045,"sector_prioritized_2025_6_urgent":284000,"sector_pin_2027":1690510,"sector_targeted_2027_full":748316,"sector_prioritized_2027":307227,"diff_2027full_minus_2025urgent":464316,"ratio_2027full_to_2025urgent":2.6349,"pct_diff_2027full_vs_2025urgent":163.49,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":78.65,"country_zh":"布基纳法索","sector_zh":"教育"},{"country":"Cameroon","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":26,"src_2027_0_row":45,"sector_targeted_2025_full":1100000,"sector_prioritized_2025_6_urgent":694000,"sector_pin_2027":1861051,"sector_targeted_2027_full":1044531,"sector_prioritized_2027":810407,"diff_2027full_minus_2025urgent":350531,"ratio_2027full_to_2025urgent":1.5051,"pct_diff_2027full_vs_2025urgent":50.51,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":44.27,"country_zh":"喀麦隆","sector_zh":"粮食安全"},{"country":"Cameroon","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":29,"src_2027_0_row":48,"sector_targeted_2025_full":355000,"sector_prioritized_2025_6_urgent":244000,"sector_pin_2027":644651,"sector_targeted_2027_full":500807,"sector_prioritized_2027":414843,"diff_2027full_minus_2025urgent":256807,"ratio_2027full_to_2025urgent":2.0525,"pct_diff_2027full_vs_2025urgent":105.25,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":44.27,"country_zh":"喀麦隆","sector_zh":"营养"},{"country":"Cameroon","sector":"Health","pair_status":"MATCHED","src_2025_6_row":27,"src_2027_0_row":46,"sector_targeted_2025_full":1100000,"sector_prioritized_2025_6_urgent":739000,"sector_pin_2027":1379731,"sector_targeted_2027_full":1003193,"sector_prioritized_2027":601282,"diff_2027full_minus_2025urgent":264193,"ratio_2027full_to_2025urgent":1.3575,"pct_diff_2027full_vs_2025urgent":35.75,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":44.27,"country_zh":"喀麦隆","sector_zh":"健康（卫生）"},{"country":"Cameroon","sector":"Education","pair_status":"MATCHED","src_2025_6_row":25,"src_2027_0_row":44,"sector_targeted_2025_full":1100000,"sector_prioritized_2025_6_urgent":805000,"sector_pin_2027":840115,"sector_targeted_2027_full":665098,"sector_prioritized_2027":563639,"diff_2027full_minus_2025urgent":-139902,"ratio_2027full_to_2025urgent":0.8262,"pct_diff_2027full_vs_2025urgent":-17.38,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":44.27,"country_zh":"喀麦隆","sector_zh":"教育"},{"country":"Central African Republic","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":38,"src_2027_0_row":32,"sector_targeted_2025_full":1200000,"sector_prioritized_2025_6_urgent":701000,"sector_pin_2027":1585167,"sector_targeted_2027_full":701620,"sector_prioritized_2027":254054,"diff_2027full_minus_2025urgent":620,"ratio_2027full_to_2025urgent":1.0009,"pct_diff_2027full_vs_2025urgent":0.09,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_MINOR_LE_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-0.9,"country_zh":"中非共和国","sector_zh":"粮食安全"},{"country":"Central African Republic","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":42,"src_2027_0_row":35,"sector_targeted_2025_full":525000,"sector_prioritized_2025_6_urgent":111000,"sector_pin_2027":304263,"sector_targeted_2027_full":244015,"sector_prioritized_2027":134745,"diff_2027full_minus_2025urgent":133015,"ratio_2027full_to_2025urgent":2.1983,"pct_diff_2027full_vs_2025urgent":119.83,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-0.9,"country_zh":"中非共和国","sector_zh":"营养"},{"country":"Central African Republic","sector":"Health","pair_status":"MATCHED","src_2025_6_row":39,"src_2027_0_row":33,"sector_targeted_2025_full":666000,"sector_prioritized_2025_6_urgent":596000,"sector_pin_2027":848731,"sector_targeted_2027_full":473078,"sector_prioritized_2027":238875,"diff_2027full_minus_2025urgent":-122922,"ratio_2027full_to_2025urgent":0.7938,"pct_diff_2027full_vs_2025urgent":-20.62,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-0.9,"country_zh":"中非共和国","sector_zh":"健康（卫生）"},{"country":"Central African Republic","sector":"Education","pair_status":"MATCHED","src_2025_6_row":37,"src_2027_0_row":31,"sector_targeted_2025_full":343000,"sector_prioritized_2025_6_urgent":306000,"sector_pin_2027":489535,"sector_targeted_2027_full":273535,"sector_prioritized_2027":160175,"diff_2027full_minus_2025urgent":-32465,"ratio_2027full_to_2025urgent":0.8939,"pct_diff_2027full_vs_2025urgent":-10.61,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":-0.9,"country_zh":"中非共和国","sector_zh":"教育"},{"country":"Chad","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":51,"src_2027_0_row":154,"sector_targeted_2025_full":3022753,"sector_prioritized_2025_6_urgent":552000,"sector_pin_2027":3447426,"sector_targeted_2027_full":2055755,"sector_prioritized_2027":664083,"diff_2027full_minus_2025urgent":1503755,"ratio_2027full_to_2025urgent":3.7242,"pct_diff_2027full_vs_2025urgent":272.42,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":26.54,"country_zh":"乍得","sector_zh":"粮食安全"},{"country":"Chad","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":54,"src_2027_0_row":157,"sector_targeted_2025_full":2390941,"sector_prioritized_2025_6_urgent":442000,"sector_pin_2027":2603160,"sector_targeted_2027_full":1218432,"sector_prioritized_2027":258760,"diff_2027full_minus_2025urgent":776432,"ratio_2027full_to_2025urgent":2.7566,"pct_diff_2027full_vs_2025urgent":175.66,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":26.54,"country_zh":"乍得","sector_zh":"营养"},{"country":"Chad","sector":"Health","pair_status":"MATCHED","src_2025_6_row":52,"src_2027_0_row":155,"sector_targeted_2025_full":1129807,"sector_prioritized_2025_6_urgent":183000,"sector_pin_2027":1958392,"sector_targeted_2027_full":1167588,"sector_prioritized_2027":376784,"diff_2027full_minus_2025urgent":984588,"ratio_2027full_to_2025urgent":6.3803,"pct_diff_2027full_vs_2025urgent":538.03,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":26.54,"country_zh":"乍得","sector_zh":"健康（卫生）"},{"country":"Chad","sector":"Education","pair_status":"MATCHED","src_2025_6_row":50,"src_2027_0_row":153,"sector_targeted_2025_full":704398,"sector_prioritized_2025_6_urgent":68000,"sector_pin_2027":1203997,"sector_targeted_2027_full":609922,"sector_prioritized_2027":132142,"diff_2027full_minus_2025urgent":541922,"ratio_2027full_to_2025urgent":8.9694,"pct_diff_2027full_vs_2025urgent":796.94,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":26.54,"country_zh":"乍得","sector_zh":"教育"},{"country":"Colombia","sector":"Food Security","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":58,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":7876054,"sector_targeted_2027_full":772817,"sector_prioritized_2027":532190,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":170.3,"country_zh":"哥伦比亚","sector_zh":"粮食安全"},{"country":"Colombia","sector":"Nutrition","pair_status":"ABSENT_BOTH_YEARS","src_2025_6_row":null,"src_2027_0_row":null,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"ABSENT_BOTH_YEARS","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":170.3,"country_zh":"哥伦比亚","sector_zh":"营养"},{"country":"Colombia","sector":"Health","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":59,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":4900214,"sector_targeted_2027_full":1463331,"sector_prioritized_2027":1140499,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":170.3,"country_zh":"哥伦比亚","sector_zh":"健康（卫生）"},{"country":"Colombia","sector":"Education","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":57,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":2079397,"sector_targeted_2027_full":393041,"sector_prioritized_2027":358990,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":170.3,"country_zh":"哥伦比亚","sector_zh":"教育"},{"country":"Democratic Republic of the Congo","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":64,"src_2027_0_row":23,"sector_targeted_2025_full":7320799,"sector_prioritized_2025_6_urgent":4700000,"sector_pin_2027":17301914,"sector_targeted_2027_full":10517266,"sector_prioritized_2027":7561999,"diff_2027full_minus_2025urgent":5817266,"ratio_2027full_to_2025urgent":2.2377,"pct_diff_2027full_vs_2025urgent":123.77,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":91.63,"country_zh":"刚果民主共和国","sector_zh":"粮食安全"},{"country":"Democratic Republic of the Congo","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":68,"src_2027_0_row":26,"sector_targeted_2025_full":2927076,"sector_prioritized_2025_6_urgent":1800000,"sector_pin_2027":5950851,"sector_targeted_2027_full":2362772,"sector_prioritized_2027":1073087,"diff_2027full_minus_2025urgent":562772,"ratio_2027full_to_2025urgent":1.3127,"pct_diff_2027full_vs_2025urgent":31.27,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":91.63,"country_zh":"刚果民主共和国","sector_zh":"营养"},{"country":"Democratic Republic of the Congo","sector":"Health","pair_status":"MATCHED","src_2025_6_row":65,"src_2027_0_row":24,"sector_targeted_2025_full":6000000,"sector_prioritized_2025_6_urgent":2900000,"sector_pin_2027":16054341,"sector_targeted_2027_full":6980525,"sector_prioritized_2027":5357129,"diff_2027full_minus_2025urgent":4080525,"ratio_2027full_to_2025urgent":2.4071,"pct_diff_2027full_vs_2025urgent":140.71,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":91.63,"country_zh":"刚果民主共和国","sector_zh":"健康（卫生）"},{"country":"Democratic Republic of the Congo","sector":"Education","pair_status":"MATCHED","src_2025_6_row":63,"src_2027_0_row":22,"sector_targeted_2025_full":657593,"sector_prioritized_2025_6_urgent":300000,"sector_pin_2027":7376657,"sector_targeted_2027_full":864914,"sector_prioritized_2027":790854,"diff_2027full_minus_2025urgent":564914,"ratio_2027full_to_2025urgent":2.883,"pct_diff_2027full_vs_2025urgent":188.3,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":91.63,"country_zh":"刚果民主共和国","sector_zh":"教育"},{"country":"Haiti","sector":"Food Security","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":80,"src_2027_0_row":null,"sector_targeted_2025_full":3400000,"sector_prioritized_2025_6_urgent":3400000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":39.02,"country_zh":"海地","sector_zh":"粮食安全"},{"country":"Haiti","sector":"Nutrition","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":84,"src_2027_0_row":null,"sector_targeted_2025_full":906000,"sector_prioritized_2025_6_urgent":682000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":39.02,"country_zh":"海地","sector_zh":"营养"},{"country":"Haiti","sector":"Health","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":81,"src_2027_0_row":null,"sector_targeted_2025_full":2000000,"sector_prioritized_2025_6_urgent":1600000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":39.02,"country_zh":"海地","sector_zh":"健康（卫生）"},{"country":"Haiti","sector":"Education","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":79,"src_2027_0_row":null,"sector_targeted_2025_full":1000000,"sector_prioritized_2025_6_urgent":275000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":39.02,"country_zh":"海地","sector_zh":"教育"},{"country":"Mali","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":92,"src_2027_0_row":69,"sector_targeted_2025_full":2326924,"sector_prioritized_2025_6_urgent":1400000,"sector_pin_2027":1697357,"sector_targeted_2027_full":1188150,"sector_prioritized_2027":831705,"diff_2027full_minus_2025urgent":-211850,"ratio_2027full_to_2025urgent":0.8487,"pct_diff_2027full_vs_2025urgent":-15.13,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":38.16,"country_zh":"马里","sector_zh":"粮食安全"},{"country":"Mali","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":95,"src_2027_0_row":72,"sector_targeted_2025_full":2270638,"sector_prioritized_2025_6_urgent":700000,"sector_pin_2027":1195475,"sector_targeted_2027_full":792503,"sector_prioritized_2027":347469,"diff_2027full_minus_2025urgent":92503,"ratio_2027full_to_2025urgent":1.1321,"pct_diff_2027full_vs_2025urgent":13.21,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":38.16,"country_zh":"马里","sector_zh":"营养"},{"country":"Mali","sector":"Health","pair_status":"MATCHED","src_2025_6_row":93,"src_2027_0_row":70,"sector_targeted_2025_full":2459208,"sector_prioritized_2025_6_urgent":1100000,"sector_pin_2027":2265538,"sector_targeted_2027_full":1739565,"sector_prioritized_2027":983289,"diff_2027full_minus_2025urgent":639565,"ratio_2027full_to_2025urgent":1.5814,"pct_diff_2027full_vs_2025urgent":58.14,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":38.16,"country_zh":"马里","sector_zh":"健康（卫生）"},{"country":"Mali","sector":"Education","pair_status":"MATCHED","src_2025_6_row":91,"src_2027_0_row":68,"sector_targeted_2025_full":1687093,"sector_prioritized_2025_6_urgent":600000,"sector_pin_2027":1813247,"sector_targeted_2027_full":1018084,"sector_prioritized_2027":610850,"diff_2027full_minus_2025urgent":418084,"ratio_2027full_to_2025urgent":1.6968,"pct_diff_2027full_vs_2025urgent":69.68,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":38.16,"country_zh":"马里","sector_zh":"教育"},{"country":"Mozambique","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":104,"src_2027_0_row":90,"sector_targeted_2025_full":737025,"sector_prioritized_2025_6_urgent":218000,"sector_pin_2027":2198484,"sector_targeted_2027_full":1136337,"sector_prioritized_2027":401422,"diff_2027full_minus_2025urgent":918337,"ratio_2027full_to_2025urgent":5.2126,"pct_diff_2027full_vs_2025urgent":421.26,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":608.76,"country_zh":"莫桑比克","sector_zh":"粮食安全"},{"country":"Mozambique","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":107,"src_2027_0_row":92,"sector_targeted_2025_full":268485,"sector_prioritized_2025_6_urgent":69000,"sector_pin_2027":464175,"sector_targeted_2027_full":440915,"sector_prioritized_2027":281842,"diff_2027full_minus_2025urgent":371915,"ratio_2027full_to_2025urgent":6.3901,"pct_diff_2027full_vs_2025urgent":539.01,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":608.76,"country_zh":"莫桑比克","sector_zh":"营养"},{"country":"Mozambique","sector":"Health","pair_status":"MATCHED","src_2025_6_row":105,"src_2027_0_row":91,"sector_targeted_2025_full":433813,"sector_prioritized_2025_6_urgent":218000,"sector_pin_2027":1257892,"sector_targeted_2027_full":840357,"sector_prioritized_2027":340428,"diff_2027full_minus_2025urgent":622357,"ratio_2027full_to_2025urgent":3.8548,"pct_diff_2027full_vs_2025urgent":285.48,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":608.76,"country_zh":"莫桑比克","sector_zh":"健康（卫生）"},{"country":"Mozambique","sector":"Education","pair_status":"MATCHED","src_2025_6_row":103,"src_2027_0_row":89,"sector_targeted_2025_full":211045,"sector_prioritized_2025_6_urgent":75000,"sector_pin_2027":820242,"sector_targeted_2027_full":376852,"sector_prioritized_2027":201408,"diff_2027full_minus_2025urgent":301852,"ratio_2027full_to_2025urgent":5.0247,"pct_diff_2027full_vs_2025urgent":402.47,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":608.76,"country_zh":"莫桑比克","sector_zh":"教育"},{"country":"Myanmar","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":116,"src_2027_0_row":78,"sector_targeted_2025_full":1800000,"sector_prioritized_2025_6_urgent":1900000,"sector_pin_2027":7538894,"sector_targeted_2027_full":3480536,"sector_prioritized_2027":2081884,"diff_2027full_minus_2025urgent":1580536,"ratio_2027full_to_2025urgent":1.8319,"pct_diff_2027full_vs_2025urgent":83.19,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":132.18,"country_zh":"缅甸","sector_zh":"粮食安全"},{"country":"Myanmar","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":120,"src_2027_0_row":81,"sector_targeted_2025_full":643000,"sector_prioritized_2025_6_urgent":616000,"sector_pin_2027":2061258,"sector_targeted_2027_full":877487,"sector_prioritized_2027":593963,"diff_2027full_minus_2025urgent":261487,"ratio_2027full_to_2025urgent":1.4245,"pct_diff_2027full_vs_2025urgent":42.45,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":132.18,"country_zh":"缅甸","sector_zh":"营养"},{"country":"Myanmar","sector":"Health","pair_status":"MATCHED","src_2025_6_row":117,"src_2027_0_row":79,"sector_targeted_2025_full":2400000,"sector_prioritized_2025_6_urgent":1300000,"sector_pin_2027":10101883,"sector_targeted_2027_full":5094891,"sector_prioritized_2027":4003236,"diff_2027full_minus_2025urgent":3794891,"ratio_2027full_to_2025urgent":3.9191,"pct_diff_2027full_vs_2025urgent":291.91,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":132.18,"country_zh":"缅甸","sector_zh":"健康（卫生）"},{"country":"Myanmar","sector":"Education","pair_status":"MATCHED","src_2025_6_row":114,"src_2027_0_row":77,"sector_targeted_2025_full":1300000,"sector_prioritized_2025_6_urgent":930000,"sector_pin_2027":3140955,"sector_targeted_2027_full":2632135,"sector_prioritized_2027":1595127,"diff_2027full_minus_2025urgent":1702135,"ratio_2027full_to_2025urgent":2.8303,"pct_diff_2027full_vs_2025urgent":183.03,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":132.18,"country_zh":"缅甸","sector_zh":"教育"},{"country":"Niger","sector":"Food Security","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":127,"src_2027_0_row":null,"sector_targeted_2025_full":1100000,"sector_prioritized_2025_6_urgent":897000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":29.58,"country_zh":"尼日尔","sector_zh":"粮食安全"},{"country":"Niger","sector":"Nutrition","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":130,"src_2027_0_row":null,"sector_targeted_2025_full":426000,"sector_prioritized_2025_6_urgent":335000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":29.58,"country_zh":"尼日尔","sector_zh":"营养"},{"country":"Niger","sector":"Health","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":128,"src_2027_0_row":null,"sector_targeted_2025_full":811000,"sector_prioritized_2025_6_urgent":570000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":29.58,"country_zh":"尼日尔","sector_zh":"健康（卫生）"},{"country":"Niger","sector":"Education","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":126,"src_2027_0_row":null,"sector_targeted_2025_full":678069,"sector_prioritized_2025_6_urgent":461000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":29.58,"country_zh":"尼日尔","sector_zh":"教育"},{"country":"Nigeria","sector":"Food Security","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":140,"src_2027_0_row":null,"sector_targeted_2025_full":2804473,"sector_prioritized_2025_6_urgent":1700000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":26.36,"country_zh":"尼日利亚","sector_zh":"粮食安全"},{"country":"Nigeria","sector":"Nutrition","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":143,"src_2027_0_row":null,"sector_targeted_2025_full":2278706,"sector_prioritized_2025_6_urgent":700000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":26.36,"country_zh":"尼日利亚","sector_zh":"营养"},{"country":"Nigeria","sector":"Health","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":141,"src_2027_0_row":null,"sector_targeted_2025_full":3158720,"sector_prioritized_2025_6_urgent":700000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":26.36,"country_zh":"尼日利亚","sector_zh":"健康（卫生）"},{"country":"Nigeria","sector":"Education","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":138,"src_2027_0_row":null,"sector_targeted_2025_full":934088,"sector_prioritized_2025_6_urgent":700000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":26.36,"country_zh":"尼日利亚","sector_zh":"教育"},{"country":"Occupied Palestinian Territory","sector":"Food Security","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":110,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":3054536,"sector_targeted_2027_full":1858698,"sector_prioritized_2027":1858698,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":-0.35,"country_zh":"巴勒斯坦被占领土","sector_zh":"粮食安全"},{"country":"Occupied Palestinian Territory","sector":"Nutrition","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":113,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":1033495,"sector_targeted_2027_full":905448,"sector_prioritized_2027":905448,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":-0.35,"country_zh":"巴勒斯坦被占领土","sector_zh":"营养"},{"country":"Occupied Palestinian Territory","sector":"Health","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":111,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":3180135,"sector_targeted_2027_full":2471824,"sector_prioritized_2027":2471824,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":-0.35,"country_zh":"巴勒斯坦被占领土","sector_zh":"健康（卫生）"},{"country":"Occupied Palestinian Territory","sector":"Education","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":109,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":1219231,"sector_targeted_2027_full":1003324,"sector_prioritized_2027":1003324,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":-0.35,"country_zh":"巴勒斯坦被占领土","sector_zh":"教育"},{"country":"Somalia","sector":"Food Security","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":153,"src_2027_0_row":null,"sector_targeted_2025_full":2500000,"sector_prioritized_2025_6_urgent":1000000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":215.04,"country_zh":"索马里","sector_zh":"粮食安全"},{"country":"Somalia","sector":"Nutrition","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":157,"src_2027_0_row":null,"sector_targeted_2025_full":2300000,"sector_prioritized_2025_6_urgent":800000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":215.04,"country_zh":"索马里","sector_zh":"营养"},{"country":"Somalia","sector":"Health","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":154,"src_2027_0_row":null,"sector_targeted_2025_full":3800000,"sector_prioritized_2025_6_urgent":1500000,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":215.04,"country_zh":"索马里","sector_zh":"健康（卫生）"},{"country":"Somalia","sector":"Education","pair_status":"MISSING_IN_2027_0_SECTOR_SHEET","src_2025_6_row":152,"src_2027_0_row":null,"sector_targeted_2025_full":857896,"sector_prioritized_2025_6_urgent":0,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2027_0_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":215.04,"country_zh":"索马里","sector_zh":"教育"},{"country":"South Sudan","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":166,"src_2027_0_row":132,"sector_targeted_2025_full":3556524,"sector_prioritized_2025_6_urgent":2300000,"sector_pin_2027":8814255,"sector_targeted_2027_full":3884695,"sector_prioritized_2027":3295846,"diff_2027full_minus_2025urgent":1584695,"ratio_2027full_to_2025urgent":1.689,"pct_diff_2027full_vs_2025urgent":68.9,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":157.59,"country_zh":"南苏丹","sector_zh":"粮食安全"},{"country":"South Sudan","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":170,"src_2027_0_row":135,"sector_targeted_2025_full":2843605,"sector_prioritized_2025_6_urgent":1300000,"sector_pin_2027":5965457,"sector_targeted_2027_full":3458222,"sector_prioritized_2027":2184065,"diff_2027full_minus_2025urgent":2158222,"ratio_2027full_to_2025urgent":2.6602,"pct_diff_2027full_vs_2025urgent":166.02,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":157.59,"country_zh":"南苏丹","sector_zh":"营养"},{"country":"South Sudan","sector":"Health","pair_status":"MATCHED","src_2025_6_row":167,"src_2027_0_row":133,"sector_targeted_2025_full":3089736,"sector_prioritized_2025_6_urgent":1800000,"sector_pin_2027":9214402,"sector_targeted_2027_full":4135885,"sector_prioritized_2027":4135885,"diff_2027full_minus_2025urgent":2335885,"ratio_2027full_to_2025urgent":2.2977,"pct_diff_2027full_vs_2025urgent":129.77,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":157.59,"country_zh":"南苏丹","sector_zh":"健康（卫生）"},{"country":"South Sudan","sector":"Education","pair_status":"MATCHED","src_2025_6_row":165,"src_2027_0_row":131,"sector_targeted_2025_full":673771,"sector_prioritized_2025_6_urgent":320000,"sector_pin_2027":2926067,"sector_targeted_2027_full":1138931,"sector_prioritized_2027":920579,"diff_2027full_minus_2025urgent":818931,"ratio_2027full_to_2025urgent":3.5592,"pct_diff_2027full_vs_2025urgent":255.92,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":157.59,"country_zh":"南苏丹","sector_zh":"教育"},{"country":"Sudan","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":179,"src_2027_0_row":123,"sector_targeted_2025_full":16459354,"sector_prioritized_2025_6_urgent":14200000,"sector_pin_2027":24802261,"sector_targeted_2027_full":10990764,"sector_prioritized_2027":10194368,"diff_2027full_minus_2025urgent":-3209236,"ratio_2027full_to_2025urgent":0.774,"pct_diff_2027full_vs_2025urgent":-22.6,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":29.3,"country_zh":"苏丹","sector_zh":"粮食安全"},{"country":"Sudan","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":183,"src_2027_0_row":126,"sector_targeted_2025_full":2326233,"sector_prioritized_2025_6_urgent":1900000,"sector_pin_2027":8791379,"sector_targeted_2027_full":4816226,"sector_prioritized_2027":4326789,"diff_2027full_minus_2025urgent":2916226,"ratio_2027full_to_2025urgent":2.5349,"pct_diff_2027full_vs_2025urgent":153.49,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":29.3,"country_zh":"苏丹","sector_zh":"营养"},{"country":"Sudan","sector":"Health","pair_status":"MATCHED","src_2025_6_row":180,"src_2027_0_row":124,"sector_targeted_2025_full":9400000,"sector_prioritized_2025_6_urgent":8900000,"sector_pin_2027":21443789,"sector_targeted_2027_full":15229084,"sector_prioritized_2027":11540837,"diff_2027full_minus_2025urgent":6329084,"ratio_2027full_to_2025urgent":1.7111,"pct_diff_2027full_vs_2025urgent":71.11,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":29.3,"country_zh":"苏丹","sector_zh":"健康（卫生）"},{"country":"Sudan","sector":"Education","pair_status":"MATCHED","src_2025_6_row":178,"src_2027_0_row":122,"sector_targeted_2025_full":2956057,"sector_prioritized_2025_6_urgent":2600000,"sector_pin_2027":10303775,"sector_targeted_2027_full":2858906,"sector_prioritized_2027":2438825,"diff_2027full_minus_2025urgent":258906,"ratio_2027full_to_2025urgent":1.0996,"pct_diff_2027full_vs_2025urgent":9.96,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_MINOR_LE_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":29.3,"country_zh":"苏丹","sector_zh":"教育"},{"country":"Syrian Arab Republic","sector":"Food Security","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":141,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":13292134,"sector_targeted_2027_full":4973680,"sector_prioritized_2027":2074487,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":7.24,"country_zh":"叙利亚","sector_zh":"粮食安全"},{"country":"Syrian Arab Republic","sector":"Nutrition","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":144,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":6728819,"sector_targeted_2027_full":4390946,"sector_prioritized_2027":1958369,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":7.24,"country_zh":"叙利亚","sector_zh":"营养"},{"country":"Syrian Arab Republic","sector":"Health","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":142,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":12770442,"sector_targeted_2027_full":8155812,"sector_prioritized_2027":3991072,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":7.24,"country_zh":"叙利亚","sector_zh":"健康（卫生）"},{"country":"Syrian Arab Republic","sector":"Education","pair_status":"MISSING_IN_2025_6_SECTOR_SHEET","src_2025_6_row":null,"src_2027_0_row":140,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":6518366,"sector_targeted_2027_full":3780135,"sector_prioritized_2027":2186134,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"MISSING_IN_2025_6_SECTOR_SHEET","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":7.24,"country_zh":"叙利亚","sector_zh":"教育"},{"country":"Ukraine","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":194,"src_2027_0_row":166,"sector_targeted_2025_full":2251929,"sector_prioritized_2025_6_urgent":1500000,"sector_pin_2027":2842183,"sector_targeted_2027_full":1719515,"sector_prioritized_2027":1377214,"diff_2027full_minus_2025urgent":219515,"ratio_2027full_to_2025urgent":1.1463,"pct_diff_2027full_vs_2025urgent":14.63,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":20.31,"country_zh":"乌克兰","sector_zh":"粮食安全"},{"country":"Ukraine","sector":"Nutrition","pair_status":"ABSENT_BOTH_YEARS","src_2025_6_row":null,"src_2027_0_row":null,"sector_targeted_2025_full":null,"sector_prioritized_2025_6_urgent":null,"sector_pin_2027":null,"sector_targeted_2027_full":null,"sector_prioritized_2027":null,"diff_2027full_minus_2025urgent":null,"ratio_2027full_to_2025urgent":null,"pct_diff_2027full_vs_2025urgent":null,"direction":"UNMATCHED","magnitude_tier":"ABSENT_BOTH_YEARS","sector_pin_2027_ge_2025_urgent":"NA","country_plan_level_pct_diff":20.31,"country_zh":"乌克兰","sector_zh":"营养"},{"country":"Ukraine","sector":"Health","pair_status":"MATCHED","src_2025_6_row":195,"src_2027_0_row":167,"sector_targeted_2025_full":2994376,"sector_prioritized_2025_6_urgent":2200000,"sector_pin_2027":3152783,"sector_targeted_2027_full":2089449,"sector_prioritized_2027":1833590,"diff_2027full_minus_2025urgent":-110551,"ratio_2027full_to_2025urgent":0.9497,"pct_diff_2027full_vs_2025urgent":-5.03,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_MINOR_LE_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":20.31,"country_zh":"乌克兰","sector_zh":"健康（卫生）"},{"country":"Ukraine","sector":"Education","pair_status":"MATCHED","src_2025_6_row":193,"src_2027_0_row":165,"sector_targeted_2025_full":830012,"sector_prioritized_2025_6_urgent":400000,"sector_pin_2027":692628,"sector_targeted_2027_full":443171,"sector_prioritized_2027":377498,"diff_2027full_minus_2025urgent":43171,"ratio_2027full_to_2025urgent":1.1079,"pct_diff_2027full_vs_2025urgent":10.79,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":20.31,"country_zh":"乌克兰","sector_zh":"教育"},{"country":"Venezuela","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":205,"src_2027_0_row":173,"sector_targeted_2025_full":2003700,"sector_prioritized_2025_6_urgent":600000,"sector_pin_2027":null,"sector_targeted_2027_full":3458651,"sector_prioritized_2027":716709,"diff_2027full_minus_2025urgent":2858651,"ratio_2027full_to_2025urgent":5.7644,"pct_diff_2027full_vs_2025urgent":476.44,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"UNKNOWN","country_plan_level_pct_diff":506.39,"country_zh":"委内瑞拉","sector_zh":"粮食安全"},{"country":"Venezuela","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":207,"src_2027_0_row":175,"sector_targeted_2025_full":918703,"sector_prioritized_2025_6_urgent":300000,"sector_pin_2027":null,"sector_targeted_2027_full":1431696,"sector_prioritized_2027":344419,"diff_2027full_minus_2025urgent":1131696,"ratio_2027full_to_2025urgent":4.7723,"pct_diff_2027full_vs_2025urgent":377.23,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"UNKNOWN","country_plan_level_pct_diff":506.39,"country_zh":"委内瑞拉","sector_zh":"营养"},{"country":"Venezuela","sector":"Health","pair_status":"MATCHED","src_2025_6_row":206,"src_2027_0_row":174,"sector_targeted_2025_full":3505623,"sector_prioritized_2025_6_urgent":800000,"sector_pin_2027":null,"sector_targeted_2027_full":6585842,"sector_prioritized_2027":1499680,"diff_2027full_minus_2025urgent":5785842,"ratio_2027full_to_2025urgent":8.2323,"pct_diff_2027full_vs_2025urgent":723.23,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"UNKNOWN","country_plan_level_pct_diff":506.39,"country_zh":"委内瑞拉","sector_zh":"健康（卫生）"},{"country":"Venezuela","sector":"Education","pair_status":"MATCHED","src_2025_6_row":204,"src_2027_0_row":172,"sector_targeted_2025_full":1241661,"sector_prioritized_2025_6_urgent":300000,"sector_pin_2027":null,"sector_targeted_2027_full":1372477,"sector_prioritized_2027":652588,"diff_2027full_minus_2025urgent":1072477,"ratio_2027full_to_2025urgent":4.5749,"pct_diff_2027full_vs_2025urgent":357.49,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"UNKNOWN","country_plan_level_pct_diff":506.39,"country_zh":"委内瑞拉","sector_zh":"教育"},{"country":"Yemen","sector":"Food Security","pair_status":"MATCHED","src_2025_6_row":216,"src_2027_0_row":179,"sector_targeted_2025_full":12000000,"sector_prioritized_2025_6_urgent":8100000,"sector_pin_2027":18509375,"sector_targeted_2027_full":9317778,"sector_prioritized_2027":6162820,"diff_2027full_minus_2025urgent":1217778,"ratio_2027full_to_2025urgent":1.1503,"pct_diff_2027full_vs_2025urgent":15.03,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":54.66,"country_zh":"也门","sector_zh":"粮食安全"},{"country":"Yemen","sector":"Nutrition","pair_status":"MATCHED","src_2025_6_row":220,"src_2027_0_row":182,"sector_targeted_2025_full":7800000,"sector_prioritized_2025_6_urgent":1900000,"sector_pin_2027":8069852,"sector_targeted_2027_full":5977439,"sector_prioritized_2027":3775678,"diff_2027full_minus_2025urgent":4077439,"ratio_2027full_to_2025urgent":3.146,"pct_diff_2027full_vs_2025urgent":214.6,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":54.66,"country_zh":"也门","sector_zh":"营养"},{"country":"Yemen","sector":"Health","pair_status":"MATCHED","src_2025_6_row":217,"src_2027_0_row":180,"sector_targeted_2025_full":10500000,"sector_prioritized_2025_6_urgent":7000000,"sector_pin_2027":20306924,"sector_targeted_2027_full":9751298,"sector_prioritized_2027":7655935,"diff_2027full_minus_2025urgent":2751298,"ratio_2027full_to_2025urgent":1.393,"pct_diff_2027full_vs_2025urgent":39.3,"direction":"ABOVE_2025_URGENT","magnitude_tier":"ABOVE_GT_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":54.66,"country_zh":"也门","sector_zh":"健康（卫生）"},{"country":"Yemen","sector":"Education","pair_status":"MATCHED","src_2025_6_row":215,"src_2027_0_row":178,"sector_targeted_2025_full":1900000,"sector_prioritized_2025_6_urgent":1400000,"sector_pin_2027":6034409,"sector_targeted_2027_full":1384721,"sector_prioritized_2027":625907,"diff_2027full_minus_2025urgent":-15279,"ratio_2027full_to_2025urgent":0.9891,"pct_diff_2027full_vs_2025urgent":-1.09,"direction":"BELOW_2025_URGENT","magnitude_tier":"BELOW_MINOR_LE_10PCT","sector_pin_2027_ge_2025_urgent":"YES","country_plan_level_pct_diff":54.66,"country_zh":"也门","sector_zh":"教育"}],"exclusions":[{"plan_or_country":"Somalia","source_file":"2025_6.xlsx","sheet":"Hyper-prioritized by country","row_number":"149","raw_name":"Somalia","plan_or_sector_type":"(blank Col B)","exclusion_category":"UNLABELED_SUBROW_NOT_PLAN_TOTAL","stored_targeted":"","stored_prioritized":"","audit_reason":"Blank Col B precedes official HNRP row (Row 150 for Somalia, Row 212 for Yemen); official HNRP row matches 2026_1 '2025 plans' exact headcount."},{"plan_or_country":"Yemen","source_file":"2025_6.xlsx","sheet":"Hyper-prioritized by country","row_number":"211","raw_name":"Yemen","plan_or_sector_type":"(blank Col B)","exclusion_category":"UNLABELED_SUBROW_NOT_PLAN_TOTAL","stored_targeted":"520000","stored_prioritized":"387000","audit_reason":"Blank Col B precedes official HNRP row (Row 150 for Somalia, Row 212 for Yemen); official HNRP row matches 2026_1 '2025 plans' exact headcount."},{"plan_or_country":"Afghanistan (RRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"2","raw_name":"Afghanistan (RRP)","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"6919601","stored_prioritized":"5270000","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"Democratic Republic of the Congo (RRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"3","raw_name":"Democratic Republic of the Congo (RRP)","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"2121698","stored_prioritized":"1097405","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"Horn of Africa to Yemen and Southern Africa (MRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"4","raw_name":"Horn of Africa to Yemen and Southern Africa (MRP)","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"991295","stored_prioritized":"711107","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"Rohingya (JRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"5","raw_name":"Rohingya (JRP)","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"1477424","stored_prioritized":"1172718","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"South Sudan (RRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"6","raw_name":"South Sudan (RRP) ","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"2610554","stored_prioritized":"1820323","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"Sudan (RRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"7","raw_name":"Sudan (RRP) ","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"4821320","stored_prioritized":"4147262","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"Syria (3RP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"8","raw_name":"Syria (3RP)","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"11512450","stored_prioritized":"11512450","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"Ukraine (RRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"9","raw_name":"Ukraine (RRP)","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"2162000","stored_prioritized":"1485146","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"Venezuela (RMRP)","source_file":"2025_6.xlsx","sheet":"Refugee & migrant plans","row_number":"10","raw_name":"Venezuela (RMRP)","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"2343703","stored_prioritized":"577675","audit_reason":"Regional/cross-border refugee or migrant plan (RRP/3RP/RMRP/JRP/MRP), excluded per country-HNRP design."},{"plan_or_country":"El Salvador","source_file":"2025_6.xlsx","sheet":"Hyper-prioritized by country","row_number":"73","raw_name":"El Salvador","plan_or_sector_type":"HNRP","exclusion_category":"MISSING_OR_ZERO_2025_6_URGENT_TARGET","stored_targeted":"407500","stored_prioritized":"0","audit_reason":"Stored urgently prioritized count is 0 in 2025_6 Row 73, confirmed blank/unreported in 2026_1 '2025 plans' (Prio=''); empty/unreported values are never treated as zero. Also absent from 2027_0 '2027 plans' (no 2027 GHO plan)."},{"plan_or_country":"Ethiopia","source_file":"2025_6.xlsx","sheet":"Hyper-prioritized by country","row_number":"74","raw_name":"Ethiopia","plan_or_sector_type":"HNRP","exclusion_category":"MISSING_OR_ZERO_2025_6_URGENT_TARGET","stored_targeted":"0","stored_prioritized":"0","audit_reason":"Stored urgently prioritized count is 0 in 2025_6 Row 74, confirmed blank/unreported in 2026_1 '2025 plans' (Prio='(not in 2026_1 2025 plans)'); empty/unreported values are never treated as zero. Also absent from 2027_0 '2027 plans' (no 2027 GHO plan)."},{"plan_or_country":"Guatemala","source_file":"2025_6.xlsx","sheet":"Hyper-prioritized by country","row_number":"75","raw_name":"Guatemala","plan_or_sector_type":"HNRP","exclusion_category":"MISSING_OR_ZERO_2025_6_URGENT_TARGET","stored_targeted":"1000000","stored_prioritized":"0","audit_reason":"Stored urgently prioritized count is 0 in 2025_6 Row 75, confirmed blank/unreported in 2026_1 '2025 plans' (Prio=''); empty/unreported values are never treated as zero. Also absent from 2027_0 '2027 plans' (no 2027 GHO plan)."},{"plan_or_country":"Honduras","source_file":"2025_6.xlsx","sheet":"Hyper-prioritized by country","row_number":"88","raw_name":"Honduras","plan_or_sector_type":"HNRP","exclusion_category":"MISSING_OR_ZERO_2025_6_URGENT_TARGET","stored_targeted":"800000","stored_prioritized":"0","audit_reason":"Stored urgently prioritized count is 0 in 2025_6 Row 88, confirmed blank/unreported in 2026_1 '2025 plans' (Prio=''); empty/unreported values are never treated as zero. Also changed plan type to FA in 2027_0 Row 11 (Targeted=538081.0)."},{"plan_or_country":"Cuba","source_file":"2027_0.xlsx","sheet":"2027 plans","row_number":"8","raw_name":"Cuba","plan_or_sector_type":"Other","exclusion_category":"NON_HNRP_PLAN_TYPE_Other_OR_NEW_2027_APPEAL","stored_targeted":"2000000.0","stored_prioritized":"2000000.0","audit_reason":"2027 plan has Plan Type='Other' and no matching HNRP in 2025_6.xlsx."},{"plan_or_country":"Horn of Africa to Yemen and Southern Africa MRP","source_file":"2027_0.xlsx","sheet":"2027 plans","row_number":"26","raw_name":"Horn of Africa to Yemen and Southern Africa MRP","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"1340423.0","stored_prioritized":"711716.0","audit_reason":"2027 plan has Plan Type='REG' and no matching HNRP in 2025_6.xlsx."},{"plan_or_country":"Papua New Guinea","source_file":"2027_0.xlsx","sheet":"2027 plans","row_number":"18","raw_name":"Papua New Guinea","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_PLAN_TYPE_FA_OR_NEW_2027_APPEAL","stored_targeted":"681344.0","stored_prioritized":"681344.0","audit_reason":"2027 plan has Plan Type='FA' and no matching HNRP in 2025_6.xlsx."},{"plan_or_country":"Rohingya JRP","source_file":"2027_0.xlsx","sheet":"2027 plans","row_number":"27","raw_name":"Rohingya JRP","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"1679543.0","stored_prioritized":"1293919.0","audit_reason":"2027 plan has Plan Type='REG' and no matching HNRP in 2025_6.xlsx."},{"plan_or_country":"Sudan RRP","source_file":"2027_0.xlsx","sheet":"2027 plans","row_number":"28","raw_name":"Sudan RRP","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"5343865.0","stored_prioritized":"3898612.0","audit_reason":"2027 plan has Plan Type='REG' and no matching HNRP in 2025_6.xlsx."},{"plan_or_country":"Syria 3RP","source_file":"2027_0.xlsx","sheet":"2027 plans","row_number":"29","raw_name":"Syria 3RP","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"4791225.0","stored_prioritized":"4791225.0","audit_reason":"2027 plan has Plan Type='REG' and no matching HNRP in 2025_6.xlsx."},{"plan_or_country":"Uganda RRP","source_file":"2027_0.xlsx","sheet":"2027 plans","row_number":"30","raw_name":"Uganda RRP","plan_or_sector_type":"REG","exclusion_category":"REGIONAL_OR_REFUGEE_PLAN_EXCLUDED","stored_targeted":"2287424.0","stored_prioritized":"1900000.0","audit_reason":"2027 plan has Plan Type='REG' and no matching HNRP in 2025_6.xlsx."},{"plan_or_country":"Mozambique","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"15","raw_name":"Mozambique","plan_or_sector_type":"HRNP + FA","exclusion_category":"MERGED_PLAN_TYPE_EXCLUDED","stored_targeted":"2008000","stored_prioritized":"","audit_reason":"Merged 'HRNP + FA' row in Dec 2024 GHO 2025 launch; excluded from asynchronous 2025 HNRP PIN match."},{"plan_or_country":"Bangladesh","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"26","raw_name":"Bangladesh","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"942413","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Lebanon","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"27","raw_name":"Lebanon","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"1000000","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Malawi","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"28","raw_name":"Malawi","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"3837209","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Occupied Palestinian Territory","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"29","raw_name":"Occupied Palestinian Territory","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"3000000","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Philippines","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"30","raw_name":"Philippines","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"210000","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Viet Nam","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"31","raw_name":"Viet Nam","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"300000","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Zambia","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"32","raw_name":"Zambia","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"3200000","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Zimbabwe","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"33","raw_name":"Zimbabwe","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_FA","stored_targeted":"3063939","stored_prioritized":"","audit_reason":"Non-HNRP (FA) plan in 2025_12.xlsx."},{"plan_or_country":"Afghanistan (RRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"34","raw_name":"Afghanistan (RRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"7300000","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Democratic Republic of the Congo (RRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"35","raw_name":"Democratic Republic of the Congo (RRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"2101139","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Horn of Africa to Yemen and Southern Africa (MRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"36","raw_name":"Horn of Africa to Yemen and Southern Africa (MRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"991295","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Rohingya (JRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"37","raw_name":"Rohingya (JRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"1477000","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"South Sudan (RRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"38","raw_name":"South Sudan (RRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"4255629","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Sudan (RRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"39","raw_name":"Sudan (RRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"4986750","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Syria (3RP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"40","raw_name":"Syria (3RP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"11785766","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Ukraine (RRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"41","raw_name":"Ukraine (RRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"2160000","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Venezuela (RMRP)","source_file":"2025_12.xlsx","sheet":"2025 overview","row_number":"42","raw_name":"Venezuela (RMRP)","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2025_12_REG","stored_targeted":"2327699","stored_prioritized":"","audit_reason":"Non-HNRP (REG) plan in 2025_12.xlsx."},{"plan_or_country":"Occupied Palestinian Territory","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"22","raw_name":" :ps: Occupied Palestinian Territory ","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_FA","stored_targeted":"3000000","stored_prioritized":"3000000","audit_reason":"Non-HNRP (FA) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Pakistan","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"23","raw_name":" :pk: Pakistan ","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_FA","stored_targeted":"1900000","stored_prioritized":" -   ","audit_reason":"Non-HNRP (FA) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Viet Nam ^Multiple Typhoons 2025-2026^","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"24","raw_name":" :vn: Viet Nam ^Multiple Typhoons 2025-2026^ ","plan_or_sector_type":"FA","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_FA","stored_targeted":"406000","stored_prioritized":" -   ","audit_reason":"Non-HNRP (FA) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"The Horn of Africa to Yemen and Southern Africa ^MRP^","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"25","raw_name":"The Horn of Africa to Yemen and Southern Africa ^MRP^","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_REG","stored_targeted":"1197958","stored_prioritized":"664116","audit_reason":"Non-HNRP (REG) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Rohingya ^JRP^","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"26","raw_name":"Rohingya ^JRP^","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_REG","stored_targeted":"1557361","stored_prioritized":"1270209","audit_reason":"Non-HNRP (REG) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Sudan ^RRP^","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"27","raw_name":" Sudan ^RRP^ ","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_REG","stored_targeted":"6139192","stored_prioritized":"3410139","audit_reason":"Non-HNRP (REG) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Syrian Arab Republic ^RRP^","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"28","raw_name":" Syrian Arab Republic ^RRP^ ","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_REG","stored_targeted":"8565035","stored_prioritized":"8565035","audit_reason":"Non-HNRP (REG) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Uganda ^RRP^","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"29","raw_name":" Uganda ^RRP^ ","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_REG","stored_targeted":"2225443","stored_prioritized":"1784424","audit_reason":"Non-HNRP (REG) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Venezuela ^RMRP^","source_file":"2026_1.xlsx","sheet":"2026 plans","row_number":"30","raw_name":" Venezuela ^RMRP^ ","plan_or_sector_type":"REG","exclusion_category":"NON_HNRP_OR_REGIONAL_2026_1_REG","stored_targeted":"1524936","stored_prioritized":"1030251","audit_reason":"Non-HNRP (REG) plan in 2026_1.xlsx (note caret suffix formatting on regional/disaster appeals)."},{"plan_or_country":"Myanmar ^Eathquake^ (vs Myanmar HNRP)","source_file":"2026_1.xlsx","sheet":"2025 plans","row_number":"30","raw_name":":mm: Myanmar ^Eathquake^","plan_or_sector_type":"FA (bundled into 2025_6 HNRP row)","exclusion_category":"SCOPE_RECONCILIATION_NOTE","stored_targeted":"1132893","stored_prioritized":"1132893","audit_reason":"In 2025_6.xlsx Row 112, Myanmar HNRP targeted (6,658,134) equals 2026_1 '2025 plans' Row 15 Myanmar HNRP (5,525,241) + Row 30 Myanmar Earthquake FA (1,132,893). Under either baseline (4,800,000 or 3,641,317), Myanmar's 2027 HNRP target (11,144,764) is >2x higher."}],"summary":[{"cohort_spec":"primary_21_matched_hnrp","denominator_plans":21,"raw_below_2025_urgent":3,"raw_below_gt_10pct":1,"raw_below_minor_le_10pct":2,"raw_flat_0":0,"raw_above_minor_le_10pct":1,"raw_above_gt_10pct":17,"round100k_below_2025_urgent":1,"round100k_flat_ties":2,"below_with_consistent_hnrp_pin_rising":0,"below_gt_10pct_with_2027_pin_ge_2025_urgent":1,"cohort_sum_2025_6_urgent":89418042,"cohort_sum_2027_full":132739792,"cohort_aggregate_pct_diff":48.45},{"cohort_spec":"consistent_4file_20_hnrp_excl_OPT","denominator_plans":20,"raw_below_2025_urgent":2,"raw_below_gt_10pct":1,"raw_below_minor_le_10pct":1,"raw_flat_0":0,"raw_above_minor_le_10pct":1,"raw_above_gt_10pct":17,"round100k_below_2025_urgent":1,"round100k_flat_ties":1,"below_with_consistent_hnrp_pin_rising":0,"below_gt_10pct_with_2027_pin_ge_2025_urgent":1,"cohort_sum_2025_6_urgent":86377424,"cohort_sum_2027_full":129709792,"cohort_aggregate_pct_diff":50.17},{"cohort_spec":"leave_largest_case_out_20_excl_Afghanistan","denominator_plans":20,"raw_below_2025_urgent":2,"raw_below_gt_10pct":0,"raw_below_minor_le_10pct":2,"raw_flat_0":0,"raw_above_minor_le_10pct":1,"raw_above_gt_10pct":17,"round100k_below_2025_urgent":0,"round100k_flat_ties":2,"below_with_consistent_hnrp_pin_rising":0,"below_gt_10pct_with_2027_pin_ge_2025_urgent":0,"cohort_sum_2025_6_urgent":76918042,"cohort_sum_2027_full":122611740,"cohort_aggregate_pct_diff":59.41},{"cohort_spec":"exclude_merged_2025_myanmar_20","denominator_plans":20,"raw_below_2025_urgent":3,"raw_below_gt_10pct":1,"raw_below_minor_le_10pct":2,"raw_flat_0":0,"raw_above_minor_le_10pct":1,"raw_above_gt_10pct":16,"round100k_below_2025_urgent":1,"round100k_flat_ties":2,"below_with_consistent_hnrp_pin_rising":0,"below_gt_10pct_with_2027_pin_ge_2025_urgent":1,"cohort_sum_2025_6_urgent":84618042,"cohort_sum_2027_full":121595028,"cohort_aggregate_pct_diff":43.7}],"sources":[{"local_file":"2025_6.xlsx","original_label":"Hyper_prioritized_GHO_2025_June_HDX.xlsx","package":"global-humanitarian-overview-2025","owner":"OCHA HQ","license":"Creative Commons Attribution International (CC BY)","timestamp_last":"2025-07-15T08:25:59.921301","bytes":"37684","sha256":"685a6d19b837f1f819bb7eb5f8d06e3fdb4ea406dbbfe3f9d243a969a18225cc","public_url":"https://data.humdata.org/dataset/b34f5621-359b-4d64-8398-aed4b095f882/resource/949c1e44-8058-404e-a124-5954bc63c9bb/download/hyper_prioritized_gho_2025_june_hdx.xlsx"},{"local_file":"2025_12.xlsx","original_label":"GHO_2025_annual report data.xlsx","package":"global-humanitarian-overview-2025","owner":"OCHA HQ","license":"Creative Commons Attribution International (CC BY)","timestamp_last":"2024-12-03T11:08:05.750888","bytes":"1497830","sha256":"4f721d39cbd66c783c45b724dfaf9599abef94b1574427df4fee7fc2ba64365a","public_url":"https://data.humdata.org/dataset/b34f5621-359b-4d64-8398-aed4b095f882/resource/e291add5-76d0-48ed-b12c-313a6809bff4/download/gho_2025_data_hdx.xlsx"},{"local_file":"2026_1.xlsx","original_label":"GHO_December_2026","package":"global-humanitarian-overview-2026","owner":"OCHA HQ","license":"Creative Commons Attribution International (CC BY)","timestamp_last":"2025-12-04T15:57:29.041181","bytes":"25664","sha256":"8df78e247aee5a95cc16c42cfa08e3302758a4ba9b414a5051f4f8e67997870f","public_url":"https://data.humdata.org/dataset/5beb619b-7934-419d-8a7b-3e6458590e8e/resource/866b5875-a5bd-4001-a12b-ef3edc2ceb5d/download/gho_2026_annual_report_data.xlsx"},{"local_file":"2027_0.xlsx","original_label":"GHO_December_2027","package":"global-humanitarian-overview-2027","owner":"OCHA HQ","license":"Creative Commons Attribution International (CC BY)","timestamp_last":"2026-12-13T08:44:10.280459","bytes":"48769","sha256":"b407779fe6d045f8e53585415ad1c7059d9667fdac1ba380922123386cd397cb","public_url":"https://docs.google.com/spreadsheets/d/e/2PACX-1vTM10zi1SaMz_4SLZutad9Na_pjYny3Gkeqbtel7YB5U18gddAM4KPz9qnK35osLwoiMkTSjKNOE09p/pub?output=xlsx"}]};
+
+let LANG = (window.location.hash && window.location.hash.toLowerCase().includes("zh")) ? "zh" : "en";
+let PLAN_FILTER = "ALL";
+let SELECTED_COUNTRY = "Afghanistan";
+
+const FOOD_BELOW_COUNTRIES = new Set(
+  DATA.sectors
+    .filter(s => s.sector === "Food Security" && s.direction === "BELOW_2025_URGENT")
+    .map(s => s.country)
+);
+
+const COPY = {
+  en: {
+    brandTitle: "AidFloor Data Investigation",
+    navInspector: "Country Inspector",
+    navCohorts: "Denominators",
+    navPaired: "21 HNRPs",
+    navSectors: "4 Core Sectors",
+    navExclusions: "Exclusions (50)",
+    navSources: "Sources",
+    heroKicker: "Public-Interest Humanitarian Data Audit • Strict Country-HNRP Pairing",
+    heroTitle: "Only 1 of 21 Country Humanitarian Plans (Afghanistan) Sets Its 2027 Full Target Substantially Below Its June 2025 Emergency Floor—While 4 of 14 Food Security Clusters Drop Over 13% Below Theirs",
+    heroLead: "Comparing OCHA's June 2025 hyper-prioritized emergency targets (2025_6.xlsx) against prospective 2027 full country Humanitarian Needs and Response Plan (HNRP) targets published in December 2026 (2027_0.xlsx) shows that falling below the mid-2025 urgent floor is NOT a global plan-level norm: 18 of 21 matched HNRPs (85.7%) set 2027 full targets above their June 2025 urgent floor (cohort sum 132.74M vs. 89.42M, +48.45%), and 0 of 20 consistent 4-file HNRPs fall below their June 2025 urgent floor alongside rising country-level People in Need (PIN). Afghanistan is the sole substantial (>10%) plan-level contraction (-18.98%, -2.37M: 12.50M → 10.13M; PIN fell -28.98% from Dec 2024's 22.90M to 16.26M, yet 2027 PIN still exceeds 12.50M by +3.76M). Two <1% raw drops—Central African Republic (-0.90%) and Occupied Palestinian Territory (-0.35%, typed FA in 2025/2026)—are exact 0.00% ties at 100,000-person rounding. Beneath plan totals, however, 4 of 14 matched Food Security clusters (Sudan -22.60% despite rising country PIN, Afghanistan -24.12%, Mali -15.13%, Burkina Faso -13.18%) fall >13% below their June 2025 urgent sector floor, and 6 of 20 common HNRPs show 2026→2027 rebounds that mask two-year 2025→2027 full-target cuts.",
+    kpis: [
+      { cls: "alert", lbl: "Plan-Level >10% Below 2025 Urgent", val: "1 / 21 (4.8%)", sub: "Afghanistan only: 10.13M (2027 full) vs 12.50M (June 2025 urgent), -2.37M (-18.98%); 2027 PIN (16.26M) stays +30.1% above 12.50M." },
+      { cls: "good", lbl: "Above June 2025 Urgent Floor", val: "18 / 21 (85.7%)", sub: "17 plans >+10% above, 1 minor (+7.24% Syria). 2 minor raw negatives (CAR -0.90%, OPT -0.35%) tie at 100k rounding." },
+      { cls: "alert", lbl: "Food Security Below 2025 Urgent", val: "4 / 14 (28.6%)", sub: "All >13% below urgent floor with 2027 sector PIN > urgent: Sudan (-22.60%), Afghanistan (-24.12%), Mali (-15.13%), Burkina Faso (-13.18%)." },
+      { cls: "warn", lbl: "2026→27 Rebound Masks 2025→27 Cut", val: "6 / 20 (30.0%)", sub: "Cameroon, Chad, Niger, Nigeria, Somalia & Ukraine rose from 2026 to 2027 (+1.1% to +70.7%) while remaining below full 2025 targets (-1.3% to -35.3%)." }
+    ],
+    guardTitle: "Strict Methodological Boundaries & What These Numbers Do Not Mean",
+    guards: [
+      "Prospective Targets, Not Realized Facts: All 2027 figures (from 2027_0.xlsx, updated Dec 2026) are prospective planning targets, not delivered assistance or completed events.",
+      "Planning Targets ≠ Aid Received or Minimum Guarantees: June 2025 'urgently prioritized' counts are narrowed operational targets amid mid-2025 funding shortfalls—not people actually reached, not guaranteed minimum entitlements, and never proof of how many people 'lost aid,' resource adequacy, donor motives, or policy outcomes.",
+      "No Conflation & Zero Sector Summing: Headcounts, USD funding appeals, and targeting ratios are kept strictly separate. Sector headcounts overlap across clusters (the same household may need food, health, and education support) and are NEVER summed into country totals.",
+      "Asynchronous PIN Timestamps & Unknown Subnational Boundaries: 2025_6.xlsx has no People in Need (PIN) column. 2025 PIN references come asynchronously from Dec 2024 (2025_12.xlsx) and Dec 2025 retrospective tables (2026_1.xlsx '2025 plans'), never assumed to be June 2025. Whether subnational geographic coverage shifted inside a country is UNKNOWN from summary tables.",
+      "Sample Boundaries & Missing Data: Only the 21 strictly matched country HNRPs (out of 25 HNRP rows in 2025_6.xlsx and 30 plans in 2027_0.xlsx) are compared; regional/refugee plans (REG), Flash Appeals (FA), merged rows (HRNP + FA), and empty/unreported cells (never treated as zero) are excluded and cannot be extrapolated to global totals."
+    ],
+    spotTitle: "Key Findings, Strongest Counterexamples & Most Easily Misread Cases",
+    spotDesc: "Four analytical lenses separate genuine multi-year target contractions from rounding artifacts, plan-type shifts, and plan-level totals that conceal sector-level cuts.",
+    spots: [
+      {
+        pill: "SOLE >10% PLAN CONTRACTION", pillCls: "pill-neg-strong",
+        title: "Afghanistan: 10.13M (2027 Full) vs. 12.50M (June 2025 Urgent)",
+        body: "Afghanistan is the only country HNRP whose 2027 full target (10,128,052) falls >10% below its June 2025 urgent floor (12,500,000): -2,371,948 people (-18.98%, ratio 0.8102), and -39.68% below its 2025 full target (16,790,412). Country PIN fell -28.98% vs. Dec 2024 (22.90M → 16.26M), yet 2027 PIN (16,263,922) still exceeds the June 2025 urgent floor by +3,763,922 (+30.11%). Excluding Afghanistan leaves 0/20 substantial plan-level drops."
+      },
+      {
+        pill: "STRONGEST COUNTEREXAMPLES", pillCls: "pill-pos",
+        title: "DR Congo (+91.6%), Sudan Plan (+29.3%) & South Sudan (+157.6%)",
+        body: "Among major crises with rising country PIN, 2027 full HNRP targets sit well above June 2025 urgent floors: DR Congo sets 13.01M vs. 6.79M urgent (+6.22M, PIN 21.20M → 22.28M); Sudan sets 23.27M vs. 18.00M urgent (+5.27M, PIN 30.40M → 34.25M); South Sudan sets 7.47M vs. 2.90M urgent (+4.57M, PIN 9.30M → 11.71M); Mozambique (+608.8%) and Venezuela (+506.4%) show the largest relative ratios."
+      },
+      {
+        pill: "MOST EASILY MISREAD CASES", pillCls: "pill-neg-minor",
+        title: "OPT (-0.35%) & CAR (-0.90%) Rounding; Sudan Food Security (-22.6%)",
+        body: "OPT (3,040,618 → 3,030,000; -10,618) looks like a drop amid rising PIN (3.30M FA → 3.82M HNRP), but 2025 was an unrounded 100%-prioritized figure typed as a Flash Appeal (FA) in 2025_12 & 2026_1 while 2027 is rounded to 10,000s as an HNRP (a 3.0M == 3.0M tie at 100k precision, just like CAR's 1.2M == 1.2M). Conversely, reading Sudan's +29.30% plan-level figure alone misses its -22.60% (-3.21M) Food Security target drop below June 2025 urgent levels."
+      },
+      {
+        pill: "YEAR-OVER-YEAR MASKING", pillCls: "pill-warn",
+        title: "6 of 20 Common HNRPs: 2026→2027 Rebounds Mask 2025→2027 Cuts",
+        body: "Comparing only 2026_1 to 2027_0 shows expansion in 15/20 common HNRPs, masking two-year full-target contractions since 2025 in 6 plans: Chad (+22.17% in 2026→27 vs. -35.29% in 2025→27), Nigeria (+1.09% vs. -29.80%), Cameroon (+4.19% vs. -10.70%), Somalia (+70.65% vs. -10.41%), Ukraine (+40.17% vs. -4.01%), and Niger (+29.58% vs. -1.27%)."
+      }
+    ],
+    inspTitle: "Interactive Country Inspector: Targets, Asynchronous Need (PIN) & Workbook Row Locator",
+    inspDesc: "Click any country bar on the left (or any row in the 21-plan table below) to inspect its 2025–2027 target trajectory, asynchronous PIN baselines, precision test, exact worksheet/row coordinates, and 4 independent core sectors.",
+    searchPh: "Search country (e.g. Afghanistan, Sudan, OPT)...",
+    fltAll: "All Matched HNRPs (21)",
+    fltBelow: "Raw Below 2025 Urgent (3)",
+    fltGt10: "Substantial >10% Below (1)",
+    fltMasked: "2026→27 Rebound Masks 2025→27 Cut (6)",
+    fltFood: "Food Security Below 2025 Urgent (4)",
+    chartLegend: [
+      { color: "#dbe4ee", text: "2027 People in Need (PIN)" },
+      { color: "#066946", text: "2027 Full Target (Above 2025 Urgent)" },
+      { color: "#b42318", text: "2027 Full Target (Below 2025 Urgent)" },
+      { color: "#111827", text: "Black Tick = June 2025 Urgent Floor" }
+    ],
+    cohortTitle: "Denominator & Sensitivity Checks: Precision, Leave-Largest-Out & Plan-Type Consistency",
+    cohortDesc: "Every claim reports its exact denominator across four pre-specified cohort rules and tests 100,000-person rounding sensitivity.",
+    pairedTitle: "Complete Paired Country-HNRP Ledger (21 Plans)",
+    pairedDesc: "Strict country-HNRP matches between 2025_6.xlsx ('Hyper-prioritized by country' HNRP summary rows, verified against 2026_1.xlsx '2025 plans') and 2027_0.xlsx ('2027 plans'). Click any row to load it in the Inspector above.",
+    pairedFoot: "Note on asynchronous PIN: 2025_6.xlsx contains no PIN column. Dec 2024 PIN comes from 2025_12.xlsx ('2025 overview', HNRP rows only; Mozambique 'HRNP + FA' and OPT 'FA' excluded from HNRP PIN baseline; Ethiopia had '-' and no 2027 plan). Dec 2025 retrospective 2025 PIN comes from 2026_1.xlsx ('2025 plans').",
+    sectorTitle: "Independent Core Sector Pairing: Food Security, Nutrition, Health & Education (Never Summed)",
+    sectorDesc: "55 matched country-sector pairs across 14 countries present in both 2025_6.xlsx and 2027_0.xlsx sector tables (out of 21 × 4 = 84 slots; 29 slots are missing in one or both sector tables and treated as UNMATCHED, never zero). Across 55 pairs, 10 (18.2%) fall below June 2025 urgent sector floors (8 by >10%), all 10 with 2027 sector PIN above the 2025 urgent target.",
+    exclTitle: "Excluded, Unmatched, Merged & Plan-Type Changed Rows (50 Audit Entries)",
+    exclDesc: "Complete accounting of every non-paired row across all four workbooks: zero/unreported urgent targets (El Salvador, Ethiopia, Guatemala, Honduras), regional refugee/migrant plans (REG), Flash Appeals (FA), Other appeals (Cuba), merged 'HRNP + FA' (Mozambique Dec 2024), unlabeled sub-rows (Somalia Row 149, Yemen Row 211), and 2025 Myanmar earthquake FA bundling.",
+    srcTitle: "Verified OCHA Workbooks, Statistical Periods vs. File Dates & Attribution",
+    srcDesc: "All data come exclusively from the four attached OCHA Global Humanitarian Overview workbooks verified by SHA-256 hash against sources.json (License: CC BY 4.0, OCHA HQ). Note how file timestamps differ from plan-year labels.",
+    footerNote: "AidFloor Offline Bilingual Data Report • Source data: UN OCHA Global Humanitarian Overview (2025–2027 packages, CC BY 4.0) • Built offline via Python 3 standard library without executing spreadsheet formulas or macros."
+  },
+  zh: {
+    brandTitle: "AidFloor 人道目标数据调查",
+    navInspector: "国家核查器",
+    navCohorts: "分母与稳健性",
+    navPaired: "21国配对全表",
+    navSectors: "四大核心部门",
+    navExclusions: "排除与异动表(50)",
+    navSources: "来源与统计期",
+    heroKicker: "全球公共利益数据调查 • 严格同名同类型国家 HNRP 配对",
+    heroTitle: "21 个配对国家人道计划中仅阿富汗 1 国 2027 完整目标显著低于 2025 年 6 月紧急优先目标；但 14 个粮食安全部门配对中有 4 国跌幅超 13%",
+    heroLead: "对比联合国人道协调厅（OCHA）2025 年 6 月紧急优先目标（2025_6.xlsx）与 2026 年 12 月发布的 2027 年国家人道需求与应对计划（HNRP）常规完整目标（2027_0.xlsx）：在国家计划总行层面，“2027 全部目标连 2025 年 6 月紧急优先目标都不到”并非普遍现象——21 个严格配对的 HNRP 中有 18 个（85.7%）高于 2025 年 6 月紧急目标（合计 1.3274 亿 vs 8,942 万，+48.45%），且四表一致的 20 个 HNRP 中没有任何一国在总需求人数（PIN）上升的同时跌破 2025 年 6 月紧急目标。阿富汗是唯一大幅低于（跌幅 >10%）2025 年 6 月紧急目标的国家计划（1,012.81 万 vs 1,250.00 万，-237.19 万 / -18.98%，比值 0.8102；其异期需求人数较 2024 年 12 月下降 28.98% 至 1,626.39 万，但 2027 需求仍比原紧急目标高出 376.39 万 / +30.11%）。另有中非共和国（-0.90%）与巴勒斯坦被占领土（OPT，-0.35%，2025/2026 年为紧急呼吁 FA）两项不足 1% 的微差，按 10 万人精度四舍五入后均完全持平（0.00%）。然而在计划总行之下存在两项关键结构分化：（1）粮食安全部门 14 个配对中有 4 国（苏丹 -22.60% 且需求上升、阿富汗 -24.12%、马里 -15.13%、布基纳法索 -13.18%）2027 部门完整目标较 2025 年 6 月紧急目标缩减超 13%；（2）20 个共同 HNRP 中有 6 国（30.0%）2026→2027 的目标回升掩盖了 2025→2027 两年期完整目标收缩。",
+    kpis: [
+      { cls: "alert", lbl: "计划级显著低于2025紧急目标(>10%)", val: "1 / 21 (4.8%)", sub: "仅阿富汗：2027完整目标 1,012.8万 vs 2025年6月紧急目标 1,250.0万（-237.2万 / -18.98%）；2027需求（1,626.4万）仍高于原紧急目标 +30.1%。" },
+      { cls: "good", lbl: "高于2025年6月紧急优先目标", val: "18 / 21 (85.7%)", sub: "17国高出 >10%，1国轻微高出（叙利亚 +7.24%）。两项 <1% 微差（中非 -0.90%、OPT -0.35%）在10万人精度下均持平。" },
+      { cls: "alert", lbl: "粮食安全部门低于2025紧急目标", val: "4 / 14 (28.6%)", sub: "均跌超 13% 且 2027 部门需求高于原紧急目标：苏丹（-22.60%，计划总行反而 +29.30%）、阿富汗（-24.12%）、马里（-15.13%）、布基纳法索（-13.18%）。" },
+      { cls: "warn", lbl: "2026→27回升掩盖2025→27收缩", val: "6 / 20 (30.0%)", sub: "喀麦隆、乍得、尼日尔、尼日利亚、索马里、乌克兰 2026→2027 目标回升（+1.1%~+70.7%），但仍低于 2025 完整目标（-1.3%~-35.3%）。" }
+    ],
+    guardTitle: "严格口径边界与禁止外推说明",
+    guards: [
+      "2027 年数据系前瞻计划目标，并非既成事实：2027_0.xlsx（2026 年 12 月更新）中的 2027 年数字均为规划目标，绝非已发生的援助结果。",
+      "优先目标 ≠ 实际获救人数或官方最低保障承诺：2025 年 6 月“紧急优先目标”是年中资金紧缩下收窄的规划子集，并非实际获得援助人数或法定最低保障；目标差值不能推断“多少人失去救助”、资源充裕度、削减原因或政策后果。",
+      "严禁混淆指标、严禁相加各部门人数：目标人数、资金需求（美元）与目标覆盖比例严格分开展示；不同部门（粮食、营养、卫生、教育）目标人群高度重叠，绝不跨部门相加。",
+      "需求人数（PIN）异期对照与次国家地域覆盖未知：2025_6.xlsx 无需求人数列；2025 需求基线分别来自 2024 年 12 月（2025_12.xlsx）与 2025 年 12 月回溯表（2026_1.xlsx '2025 plans'），绝不假定为 2025 年 6 月同月数据。各国次国家地理覆盖范围是否调整在汇总表中无法判定（明确记为未知 UNKNOWN）。",
+      "有限样本分母与空值处理：仅对严格匹配的 21 个国家 HNRP 比较（排除区域难民 REG、紧急呼吁 FA、合并计划 HRNP+FA 及未报/零优先目标行），空值与横线（-）绝不当零，且绝不用有限样本声称全球总量。"
+    ],
+    spotTitle: "核心发现、最强反例与最易误读案例",
+    spotDesc: "从四个维度区分真实的跨年目标收缩、报数精度伪差、计划类型变更，以及被国家总行掩盖的部门级缩减。",
+    spots: [
+      {
+        pill: "唯一 >10% 计划级收缩", pillCls: "pill-neg-strong",
+        title: "阿富汗：2027完整目标 1,012.8万 vs 2025年6月紧急目标 1,250.0万",
+        body: "阿富汗是 21 个配对 HNRP 中唯一跌幅超 10% 的国家计划：差值 -2,371,948 人（-18.98%，比值 0.8102），较 2025 完整目标（1,679.0万）缩减 39.68%。虽其总需求人数较 2024 年 12 月下降 28.98%（2,290.0万 → 1,626.4万），但 2027 需求（16,263,922）仍比 2025 年 6 月紧急目标高出 376.4 万人（+30.11%）。排除阿富汗后，其余 20 国无一跌幅超 1%。"
+      },
+      {
+        pill: "最强反例（需求上升且目标高出）", pillCls: "pill-pos",
+        title: "刚果（金）(+91.6%)、苏丹总计划 (+29.3%)、南苏丹 (+157.6%)",
+        body: "在需求人数上升的大型危机中，2027 完整目标普遍显著高于 2025 年 6 月紧急目标：刚果民主共和国 1,301.2万 vs 679.0万（+622.2万，需求 2,120万 → 2,228万）；苏丹计划总行 2,327.5万 vs 1,800.0万（+527.5万，需求 3,040万 → 3,425万）；南苏丹 747.0万 vs 290.0万（+457.0万，需求 930万 → 1,171万）；莫桑比克（+608.8%）与委内瑞拉（+506.4%）相对倍数最高。"
+      },
+      {
+        pill: "最易被误读的案例", pillCls: "pill-neg-minor",
+        title: "巴勒斯坦被占领土 (-0.35%) 与中非 (-0.90%) 精度伪差；苏丹粮食安全 (-22.6%)",
+        body: "巴勒斯坦被占领土（3,040,618 → 3,030,000，-10,618）表面上需求上升而目标微降，实则 2025 年为未取整的 100% 优先数字且在 2025_12 与 2026_1 中均属紧急呼吁（FA），2027 年转为 HNRP 并按万人取整（10万人精度下 300万 == 300万 完全持平，中非共和国 120万 == 120万 同理）。反之，若只看苏丹计划总行 +29.30%，则会漏掉其粮食安全部门目标较 2025 年 6 月紧急目标大幅下调 -22.60%（1,420万 → 1,099万，-320.9万）。"
+      },
+      {
+        pill: "年度同比掩盖长期收缩", pillCls: "pill-warn",
+        title: "20个共同HNRP中有6国：2026→2027回升掩盖2025→2027完整目标削减",
+        body: "仅比较 2026_1 与 2027_0 会看到 15/20 个共同 HNRP 呈正增长，从而掩盖其中 6 国较 2025 常规完整目标的长期收缩：乍得（2026→27 +22.17% vs 2025→27 -35.29%）、尼日利亚（+1.09% vs -29.80%）、喀麦隆（+4.19% vs -10.70%）、索马里（+70.65% vs -10.41%）、乌克兰（+40.17% vs -4.01%）和尼日尔（+29.58% vs -1.27%）。"
+      }
+    ],
+    inspTitle: "交互式国家核查器：跨年目标轨迹、异期需求变化与原表行号定位",
+    inspDesc: "点击左侧任意国家条形图（或下方 21 国配对表任意行），即可查看该国 2025–2027 完整与优先目标、异期需求人数（PIN）、10万人精度检验、四个工作簿精确工作表与行号，以及四大核心部门独立配对明细。",
+    searchPh: "搜索国家（如 阿富汗 / Afghanistan / 苏丹 / OPT）...",
+    fltAll: "全部配对 HNRP (21)",
+    fltBelow: "原值低于2025紧急目标 (3)",
+    fltGt10: "显著低于 >10% (1: 阿富汗)",
+    fltMasked: "2026→27回升掩盖25→27收缩 (6)",
+    fltFood: "粮食安全低于2025紧急目标 (4)",
+    chartLegend: [
+      { color: "#dbe4ee", text: "2027 需求人数 (PIN)" },
+      { color: "#066946", text: "2027 完整目标 (高于2025紧急目标)" },
+      { color: "#b42318", text: "2027 完整目标 (低于2025紧急目标)" },
+      { color: "#111827", text: "黑色竖线 = 2025年6月紧急优先目标" }
+    ],
+    cohortTitle: "完整分母与敏感性检验：报数精度、排除最大案例与计划类型一致性",
+    cohortDesc: "严格报告四种预设样本分母下的方向分布，并同步检验按 10 万人报数精度取整后的稳健性。",
+    pairedTitle: "21 个配对国家 HNRP 逐行核对全表",
+    pairedDesc: "主集为 2025_6.xlsx（'Hyper-prioritized by country' 中 HNRP 总行，已与 2026_1.xlsx '2025 plans' 交叉核对）与 2027_0.xlsx（'2027 plans'）严格同名同类型配对。点击任意行可在上方核查器查看完整定位。",
+    pairedFoot: "异期需求人数（PIN）说明：2025_6.xlsx 不含需求人数列。2024 年 12 月基线取自 2025_12.xlsx（'2025 overview' 同类型 HNRP 行；莫桑比克为合并计划 'HRNP + FA'、巴勒斯坦被占领土为 'FA'，均按规则不强行拼入 HNRP 需求基线）；2025 年 12 月回溯基线取自 2026_1.xlsx（'2025 plans'）。",
+    sectorTitle: "四大核心部门独立同名配对：粮食安全、营养、健康、教育（严禁跨部门相加）",
+    sectorDesc: "在 2025_6.xlsx 与 2027_0.xlsx 均提供部门明细的 14 个国家中共有 55 对同名部门配对（21 国 × 4 部门 = 84 格；其余 29 格因任一年缺部门表或未设该簇记为未配对 UNMATCHED，绝不当零）。55 对中有 10 对（18.2%）低于 2025 年 6 月紧急部门目标（8 对跌幅 >10%），且该 10 对的 2027 部门需求人数全部高于 2025 年 6 月紧急部门目标。",
+    exclTitle: "排除、未匹配、合并口径与计划类型变更清单（共 50 条逐行审计记录）",
+    exclDesc: "完整列示四个工作簿中所有未纳入主集或异期需求基线的记录：2025_6 紧急目标为零/未报（萨尔瓦多、埃塞俄比亚、危地马拉、洪都拉斯）、区域与跨境难民计划（REG）、紧急呼吁（FA）、其他呼吁（古巴 Other）、合并计划（莫桑比克 HRNP + FA）、无标签子行（索马里第149行、也门第211行）及缅甸 2025 地震 FA 合并核对。",
+    srcTitle: "原始工作簿核验、统计期与文件日期对照及 CC BY 署名",
+    srcDesc: "所有数据100%离线提取自所附四个 OCHA Global Humanitarian Overview 公开工作簿，并经 SHA-256 校验与 sources.json 完全一致（许可协议：CC BY 4.0，OCHA HQ）。请注意区分计划年份标签与文件实际发布时间。",
+    footerNote: "AidFloor 离线中英双语数据调查报告 • 数据来源：联合国人道协调厅 OCHA Global Humanitarian Overview (2025–2027 数据包, CC BY 4.0) • 纯 Python 3 标准库静态提取 XML 数值，未运行任何工作簿宏、外部链接或公式。"
+  }
+};
+
+const COHORT_LABELS = {
+  primary_21_matched_hnrp: {
+    en: "Primary Cohort: Strictly Matched 2025_6 & 2027_0 Country HNRPs",
+    zh: "主集：2025_6 与 2027_0 严格同名同类型国家 HNRP"
+  },
+  consistent_4file_20_hnrp_excl_OPT: {
+    en: "4-Workbook Consistent HNRPs (Excludes OPT, typed FA in 2025_12 & 2026_1)",
+    zh: "四表一致 HNRP 集（排除 2025_12 与 2026_1 中类型为 FA 的巴勒斯坦被占领土）"
+  },
+  leave_largest_case_out_20_excl_Afghanistan: {
+    en: "Leave-Largest-Contraction-Out Check (Excludes Afghanistan)",
+    zh: "排除最大收缩案例稳健性检验（排除阿富汗）"
+  },
+  exclude_merged_2025_myanmar_20: {
+    en: "Scope Sensitivity Check (Excludes Myanmar, bundled with Earthquake FA in 2025_6)",
+    zh: "口径敏感性检验（排除 2025_6 中含地震 FA 合并数的缅甸）"
+  }
+};
+
+const FILE_PERIOD_NOTES = {
+  "2025_6.xlsx": {
+    en: "Mid-year June 2025 hyper-prioritized emergency review (file modified July 2025). Sheets used: 'Hyper-prioritized by country' (HNRP rows & 4 sectors; no PIN column); regional sheets carry misleading 'Million'/'billion $' header text while storing exact raw integers.",
+    zh: "2025 年 6 月年中紧急优先目标重审（文件修改于 2025 年 7 月）。使用 'Hyper-prioritized by country'（提取 HNRP 总行与四大部门，无需求人数列）；区域表头误标 'Million'/'billion $' 但实际存储精确到个位整数。"
+  },
+  "2025_12.xlsx": {
+    en: "Initial GHO 2025 annual launch published Dec 2024 (despite '2025_12' local filename!). Used ONLY as asynchronous Dec 2024 PIN baseline ('2025 overview' HNRP rows; Ethiopia '-' treated as missing; Mozambique 'HRNP + FA' & OPT 'FA' excluded).",
+    zh: "2024 年 12 月发布的 GHO 2025 年度首发数据（注意文件名虽为 2025_12，统计期实为 2024 年 12 月！）。仅作异期需求（PIN）对照（'2025 overview' HNRP 行；埃塞俄比亚 '-' 当缺失；排除莫桑比克合并行与 OPT 的 FA 行）。"
+  },
+  "2026_1.xlsx": {
+    en: "GHO 2026 launch published Dec 2025. '2026 plans' provides 2026 full targets (testing 2026→2027 masking); '2025 plans' provides Dec 2025 retrospective 2025 HNRP check & asynchronous Dec 2025 PIN.",
+    zh: "2025 年 12 月发布的 GHO 2026 首发数据。'2026 plans' 用于检验 2026→2027 变化能否掩盖 2025→2027 长期收缩；'2025 plans' 用于交叉核对 2025_6 HNRP 总行及异期回溯需求基线。"
+  },
+  "2027_0.xlsx": {
+    en: "Prospective GHO 2027 launch published Dec 2026. '2027 plans' provides 2027 full country HNRP targets & PIN (21 matched HNRPs); '2027 plans - sector or cluster ' provides 2027 sector targets & PIN (trailing space in sheet name).",
+    zh: "2026 年 12 月发布的 GHO 2027 前瞻计划数据。'2027 plans' 提供 2027 常规完整计划目标与需求人数；'2027 plans - sector or cluster '（表名末含空格）提供 2027 部门明细。"
+  }
+};
+
+function fmtInt(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  if (Number.isNaN(n)) return String(v);
+  return Math.round(n).toLocaleString("en-US");
+}
+
+function fmtSignedInt(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Math.round(Number(v));
+  if (Number.isNaN(n)) return "—";
+  return (n > 0 ? "+" : "") + n.toLocaleString("en-US");
+}
+
+function fmtPct(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  if (Number.isNaN(n)) return String(v);
+  return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+}
+
+function fmtShortM(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  if (Number.isNaN(n)) return "—";
+  if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(2) + "M";
+  if (Math.abs(n) >= 1e3) return (n / 1e3).toFixed(0) + "k";
+  return String(n);
+}
+
+function fmtUsd(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  if (Number.isNaN(n)) return "—";
+  return "$" + (n / 1e9 >= 1 ? (n / 1e9).toFixed(2) + "B" : (n / 1e6).toFixed(1) + "M");
+}
+
+function tierBadge(tier) {
+  const map = {
+    BELOW_GT_10PCT: { cls: "pill-neg-strong", en: "Below >10%", zh: "显著低于 (>10%)" },
+    BELOW_MINOR_LE_10PCT: { cls: "pill-neg-minor", en: "Minor Below (≤10%)", zh: "轻微低于 (≤10%)" },
+    FLAT_EXACT_0: { cls: "pill-neutral", en: "Exact Tie (0%)", zh: "持平 (0%)" },
+    ABOVE_MINOR_LE_10PCT: { cls: "pill-pos", en: "Minor Above (≤10%)", zh: "轻微高于 (≤10%)" },
+    ABOVE_GT_10PCT: { cls: "pill-pos", en: "Above >10%", zh: "显著高于 (>10%)" }
+  };
+  const m = map[tier] || { cls: "pill-neutral", en: tier || "UNMATCHED", zh: tier || "未配对" };
+  return `<span class="pill ${m.cls}">${LANG === "zh" ? m.zh : m.en}</span>`;
+}
+
+function cName(row) {
+  return LANG === "zh" ? `${row.country_zh} (${row.country})` : row.country;
+}
+
+function sName(row) {
+  return LANG === "zh" ? `${row.sector_zh} (${row.sector})` : row.sector;
+}
+
+function matchesPlanFilter(r, q) {
+  if (q) {
+    const hay = `${r.country} ${r.country_zh} ${r.region_2027}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  if (PLAN_FILTER === "BELOW") return r.direction_raw === "BELOW_2025_URGENT";
+  if (PLAN_FILTER === "GT10_BELOW") return r.magnitude_tier_raw === "BELOW_GT_10PCT";
+  if (PLAN_FILTER === "MASKED") return r.rebound_26_27_masks_25_27_cut === "YES";
+  if (PLAN_FILTER === "FOOD_BELOW") return FOOD_BELOW_COUNTRIES.has(r.country);
+  return true;
+}
+
+function setPlanFilter(flt) {
+  PLAN_FILTER = flt;
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-filter") === flt);
+  });
+  renderChartAndTable();
+}
+
+function selectCountry(country) {
+  SELECTED_COUNTRY = country;
+  renderChartAndTable();
+  renderDetailPanel();
+}
+
+function renderStaticCopy() {
+  const c = COPY[LANG];
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
+  document.getElementById("btnEn").classList.toggle("active", LANG === "en");
+  document.getElementById("btnZh").classList.toggle("active", LANG === "zh");
+
+  const ids = [
+    "brandTitle", "navInspector", "navCohorts", "navPaired", "navSectors", "navExclusions", "navSources",
+    "heroKicker", "heroTitle", "heroLead", "guardTitle", "spotTitle", "spotDesc",
+    "inspTitle", "inspDesc", "fltAll", "fltBelow", "fltGt10", "fltMasked", "fltFood",
+    "cohortTitle", "cohortDesc", "pairedTitle", "pairedDesc", "pairedFoot",
+    "sectorTitle", "sectorDesc", "exclTitle", "exclDesc", "srcTitle", "srcDesc", "footerNote"
+  ];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && c[id]) el.textContent = c[id];
+  });
+  document.getElementById("countrySearch").placeholder = c.searchPh;
+
+  document.getElementById("kpiGrid").innerHTML = c.kpis.map(k => `
+    <div class="kpi-card ${k.cls}">
+      <div class="kpi-label">${k.lbl}</div>
+      <div class="kpi-val">${k.val}</div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("guardList").innerHTML = c.guards.map(g => `<li>${g}</li>`).join("");
+
+  document.getElementById("spotGrid").innerHTML = c.spots.map(s => `
+    <div class="spot-card">
+      <span class="pill ${s.pillCls}">${s.pill}</span>
+      <h3>${s.title}</h3>
+      <p>${s.body}</p>
+    </div>
+  `).join("");
+
+  document.getElementById("chartLegend").innerHTML = c.chartLegend.map(l => `
+    <span><span class="legend-dot" style="background:${l.color}"></span>${l.text}</span>
+  `).join("");
+
+  const secSel = document.getElementById("sectorSelect");
+  const secOpts = LANG === "zh" ? [
+    ["ALL", "全部四大核心部门 (84格 / 55对已配对)"],
+    ["Food Security", "粮食安全 Food Security (14对配对 / 4对低于)"],
+    ["Nutrition", "营养 Nutrition (13对配对 / 1对低于)"],
+    ["Health", "健康 Health (14对配对 / 2对低于)"],
+    ["Education", "教育 Education (14对配对 / 3对低于)"]
+  ] : [
+    ["ALL", "All 4 Core Sectors (84 slots / 55 matched)"],
+    ["Food Security", "Food Security (14 matched / 4 below)"],
+    ["Nutrition", "Nutrition (13 matched / 1 below)"],
+    ["Health", "Health (14 matched / 2 below)"],
+    ["Education", "Education (14 matched / 3 below)"]
+  ];
+  const curSec = secSel.value || "ALL";
+  secSel.innerHTML = secOpts.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  secSel.value = curSec;
+
+  const stSel = document.getElementById("sectorStatusSelect");
+  const stOpts = LANG === "zh" ? [
+    ["MATCHED_ONLY", "仅显示已配对部门 (55)"],
+    ["BELOW_ONLY", "仅显示低于2025紧急目标 (10)"],
+    ["ALL_84", "显示全部 84 个国家×部门格 (含29个缺失/未配对)"]
+  ] : [
+    ["MATCHED_ONLY", "Matched Pairs Only (55)"],
+    ["BELOW_ONLY", "Below June 2025 Urgent Floor (10)"],
+    ["ALL_84", "All 84 Country × Sector Slots (incl. 29 unmatched/missing)"]
+  ];
+  const curSt = stSel.value || "MATCHED_ONLY";
+  stSel.innerHTML = stOpts.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  stSel.value = curSt;
+}
+
+function renderChartAndTable() {
+  const q = (document.getElementById("countrySearch").value || "").trim().toLowerCase();
+  const rows = DATA.paired
+    .filter(r => matchesPlanFilter(r, q))
+    .slice()
+    .sort((a, b) => a.pct_diff_2027full_vs_2025urgent - b.pct_diff_2027full_vs_2025urgent);
+
+  if (rows.length > 0 && !rows.some(r => r.country === SELECTED_COUNTRY)) {
+    SELECTED_COUNTRY = rows[0].country;
+  }
+
+  const maxScale = 35000000; // Sudan 2027 PIN 34.25M
+  const barHtml = rows.map(r => {
+    const pinW = Math.min(100, ((r.pin_2027_dec2026 || 0) / maxScale) * 100);
+    const tgtW = Math.min(100, ((r.targeted_2027_full || 0) / maxScale) * 100);
+    const urgX = Math.min(99.2, ((r.prioritized_2025_6_urgent || 0) / maxScale) * 100);
+    const isBelow = r.direction_raw === "BELOW_2025_URGENT";
+    const barColor = isBelow ? (r.magnitude_tier_raw === "BELOW_GT_10PCT" ? "#b42318" : "#d97706") : "#066946";
+    const selCls = r.country === SELECTED_COUNTRY ? "selected" : "";
+    return `
+      <div class="bar-row ${selCls}" onclick="selectCountry('${r.country.replace(/'/g, "\\'")}')">
+        <div class="bar-head">
+          <span class="bar-name">${LANG === "zh" ? r.country_zh : r.country}</span>
+          <span class="bar-metric" style="color:${barColor};font-weight:700;">
+            ${fmtShortM(r.prioritized_2025_6_urgent)} → ${fmtShortM(r.targeted_2027_full)} (${fmtPct(r.pct_diff_2027full_vs_2025urgent)})
+          </span>
+        </div>
+        <div class="bar-track" title="2025_6 Urgent: ${fmtInt(r.prioritized_2025_6_urgent)} | 2027 Full: ${fmtInt(r.targeted_2027_full)} | 2027 PIN: ${fmtInt(r.pin_2027_dec2026)}">
+          <div class="bar-pin" style="width:${pinW.toFixed(2)}%"></div>
+          <div class="bar-2027" style="width:${tgtW.toFixed(2)}%;background:${barColor}"></div>
+          <div class="bar-marker-urgent" style="left:${urgX.toFixed(2)}%"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("barList").innerHTML = barHtml || `<p class="muted">${LANG === "zh" ? "无匹配国家" : "No matching country plans."}</p>`;
+
+  const th = LANG === "zh"
+    ? `<tr>
+        <th>国家 (HNRP)</th>
+        <th class="num">2025年6月紧急目标</th>
+        <th class="num">2027常规完整目标</th>
+        <th class="num">绝对差值 (2027-2025急)</th>
+        <th class="num">比例 / 变化%</th>
+        <th>幅度分级 (原值 / 10万取整)</th>
+        <th class="num">2026→27 vs 2025→27</th>
+        <th class="num">异期需求 PIN (2024.12 → 2027)</th>
+        <th>原表精确行号</th>
+      </tr>`
+    : `<tr>
+        <th>Country (HNRP)</th>
+        <th class="num">June 2025 Urgent</th>
+        <th class="num">2027 Full Target</th>
+        <th class="num">Diff (2027 - 2025 Urg)</th>
+        <th class="num">Ratio / % Diff</th>
+        <th>Tier (Raw / 100k Round)</th>
+        <th class="num">2026→27 vs 2025→27</th>
+        <th class="num">Async PIN (Dec 24 → 2027)</th>
+        <th>Workbook Row Coordinates</th>
+      </tr>`;
+
+  const trs = rows.map(r => {
+    const maskTag = r.rebound_26_27_masks_25_27_cut === "YES"
+      ? `<br><span class="pill pill-warn">${LANG === "zh" ? "回升掩盖长期收缩" : "Masks 25→27 cut"}</span>`
+      : "";
+    const pinStr = r.pin_2025_dec2024_async !== null
+      ? `${fmtShortM(r.pin_2025_dec2024_async)} → ${fmtShortM(r.pin_2027_dec2026)} (${fmtPct(r.pin_chg_2027_vs_dec2024_pct)})`
+      : `${LANG === "zh" ? "无同型24.12基线" : "No Dec24 HNRP"} → ${fmtShortM(r.pin_2027_dec2026)}`;
+    return `
+      <tr class="clickable-row" onclick="selectCountry('${r.country.replace(/'/g, "\\'")}')">
+        <td><strong>${cName(r)}</strong><br><span class="muted mono">${r.region_2027}${r.consistent_hnrp_all_4_files === "YES" ? "" : " • FA in 25_12/26_1"}</span></td>
+        <td class="num">${fmtInt(r.prioritized_2025_6_urgent)}</td>
+        <td class="num"><strong>${fmtInt(r.targeted_2027_full)}</strong></td>
+        <td class="num">${fmtSignedInt(r.diff_2027full_minus_2025urgent)}</td>
+        <td class="num">${Number(r.ratio_2027full_to_2025urgent).toFixed(2)}x<br><strong>${fmtPct(r.pct_diff_2027full_vs_2025urgent)}</strong></td>
+        <td>${tierBadge(r.magnitude_tier_raw)}<br><span class="muted mono">100k: ${fmtPct(r.pct_diff_round_100k)}</span></td>
+        <td class="num">26→27: ${fmtPct(r.pct_diff_2026full_to_2027full)}<br>25→27: ${fmtPct(r.pct_diff_2025full_to_2027full)}${maskTag}</td>
+        <td class="num">${pinStr}<br><span class="muted">${r.pin_2027_ge_2025_urgent === "YES" ? (LANG === "zh" ? "2027需求 ≥ 2025紧急" : "2027 PIN ≥ 25 Urgent") : ""}</span></td>
+        <td class="mono" style="font-size:0.74rem;">${r.src_2025_6_loc}<br>${r.src_2027_0_loc}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("pairedTable").innerHTML = `<thead>${th}</thead><tbody>${trs}</tbody>`;
+  renderDetailPanel();
+}
+
+function renderDetailPanel() {
+  const r = DATA.paired.find(x => x.country === SELECTED_COUNTRY) || DATA.paired[0];
+  if (!r) return;
+  const cSectors = DATA.sectors.filter(s => s.country === r.country);
+
+  const labels = LANG === "zh" ? {
+    full25: "2025 常规完整目标",
+    urg25: "2025年6月紧急优先目标",
+    full26: "2026 常规完整目标",
+    full27: "2027 常规完整目标 (前瞻)",
+    prio27: "2027 优先目标 (前瞻)",
+    diffRaw: "2027完整 vs 2025紧急 (原值)",
+    diff100k: "按10万人精度取整检验",
+    maskCheck: "2026→27 对比 2025→27 完整目标",
+    pinTitle: "异期需求人数（PIN）轨迹与地域覆盖核查",
+    usdSeparate: "独立资金需求对照（美元，严禁与人数混淆）",
+    coordTitle: "原工作簿精确坐标与交叉核对",
+    secTitle: "该国四大核心部门独立配对（严禁相加）",
+    secCol: ["部门", "2025_6 紧急目标", "2027 完整目标", "差值 / 变化%", "2027 部门需求(PIN)", "原表行号 (25_6 / 27_0)"]
+  } : {
+    full25: "2025 Full HNRP Target",
+    urg25: "June 2025 Urgent Floor",
+    full26: "2026 Full HNRP Target",
+    full27: "2027 Full Target (Prospective)",
+    prio27: "2027 Prioritized (Prospective)",
+    diffRaw: "2027 Full vs. June 2025 Urgent",
+    diff100k: "100,000-Person Rounding Check",
+    maskCheck: "2026→27 vs. 2025→27 Full Targets",
+    pinTitle: "Asynchronous People in Need (PIN) & Geographic Scope Check",
+    usdSeparate: "Separate Financial Appeal Comparison (USD — Never Conflated with Headcount)",
+    coordTitle: "Exact Workbook Coordinates & Cross-Verification",
+    secTitle: "Independent 4-Core-Sector Pairing for This Country (Never Summed)",
+    secCol: ["Sector", "June 2025 Urgent", "2027 Full Target", "Diff / %", "2027 Sector PIN", "Rows (25_6 / 27_0)"]
+  };
+
+  const secRows = cSectors.map(s => {
+    const matched = s.pair_status === "MATCHED";
+    return `
+      <tr>
+        <td><strong>${LANG === "zh" ? s.sector_zh : s.sector}</strong></td>
+        <td class="num">${matched ? fmtInt(s.sector_prioritized_2025_6_urgent) : (s.sector_prioritized_2025_6_urgent !== null ? fmtInt(s.sector_prioritized_2025_6_urgent) : "—")}</td>
+        <td class="num">${s.sector_targeted_2027_full !== null ? fmtInt(s.sector_targeted_2027_full) : "—"}</td>
+        <td class="num">${matched ? `${fmtSignedInt(s.diff_2027full_minus_2025urgent)} (${fmtPct(s.pct_diff_2027full_vs_2025urgent)})` : `<span class="muted">${s.pair_status}</span>`}</td>
+        <td class="num">${s.sector_pin_2027 !== null ? fmtInt(s.sector_pin_2027) : (LANG === "zh" ? "未知(空)" : "UNKNOWN")}</td>
+        <td class="mono">${s.src_2025_6_row || "—"} / ${s.src_2027_0_row || "—"}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("detailPanel").innerHTML = `
+    <div class="detail-header">
+      <h3 class="detail-title">${cName(r)}</h3>
+      <div>${tierBadge(r.magnitude_tier_raw)}</div>
+    </div>
+
+    <div class="metric-mini-grid">
+      <div class="mini-box"><div class="mini-lbl">${labels.full25}</div><div class="mini-val">${fmtInt(r.targeted_2025_full)}</div></div>
+      <div class="mini-box"><div class="mini-lbl">${labels.urg25}</div><div class="mini-val">${fmtInt(r.prioritized_2025_6_urgent)}</div></div>
+      <div class="mini-box"><div class="mini-lbl">${labels.full26}</div><div class="mini-val">${fmtInt(r.targeted_2026_full)}</div></div>
+      <div class="mini-box"><div class="mini-lbl">${labels.full27}</div><div class="mini-val">${fmtInt(r.targeted_2027_full)}</div></div>
+      <div class="mini-box"><div class="mini-lbl">${labels.prio27}</div><div class="mini-val">${fmtInt(r.prioritized_2027)}</div></div>
+      <div class="mini-box"><div class="mini-lbl">${labels.diffRaw}</div><div class="mini-val">${fmtSignedInt(r.diff_2027full_minus_2025urgent)} (${fmtPct(r.pct_diff_2027full_vs_2025urgent)})</div></div>
+      <div class="mini-box"><div class="mini-lbl">${labels.diff100k}</div><div class="mini-val">${fmtSignedInt(r.diff_round_100k)} (${fmtPct(r.pct_diff_round_100k)})</div></div>
+      <div class="mini-box"><div class="mini-lbl">${labels.maskCheck}</div><div class="mini-val">${fmtPct(r.pct_diff_2026full_to_2027full)} / ${fmtPct(r.pct_diff_2025full_to_2027full)}</div></div>
+    </div>
+
+    <div class="coord-box">
+      <strong>${labels.pinTitle}:</strong><br>
+      • Dec 2024 (<code>2025_12.xlsx</code>): <strong>${fmtInt(r.pin_2025_dec2024_async)}</strong>
+      | Dec 2025 Retro (<code>2026_1.xlsx!'2025 plans'</code>): <strong>${fmtInt(r.pin_2025_dec2025_async)}</strong>
+      | 2026 Plan: <strong>${fmtInt(r.pin_2026_dec2025)}</strong>
+      | 2027 Plan: <strong>${fmtInt(r.pin_2027_dec2026)}</strong> (${fmtPct(r.pin_chg_2027_vs_dec2024_pct)} vs Dec 2024)<br>
+      • ${LANG === "zh" ? "地域覆盖说明" : "Scope note"}: <code>${r.geographic_and_scope_note}</code><br>
+      • <strong>${labels.usdSeparate}:</strong> June 2025 Urgent <code>${fmtUsd(r.req_usd_2025_6_urgent)}</code> vs. 2027 Full <code>${fmtUsd(r.req_usd_2027_full)}</code>
+    </div>
+
+    <div class="coord-box">
+      <strong>${labels.coordTitle}:</strong><br>
+      • June 2025 Urgent: <code>${r.src_2025_6_loc}</code> | 2027 Full: <code>${r.src_2027_0_loc}</code> | 2026 Full: <code>${r.src_2026_1_loc}</code><br>
+      • Cross-check vs <code>2026_1.xlsx!'2025 plans'</code>: <code>${r.xcheck_2025_6_vs_2026_1_2025plans}</code>
+    </div>
+
+    <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">${labels.secTitle}</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>${labels.secCol[0]}</th>
+            <th class="num">${labels.secCol[1]}</th>
+            <th class="num">${labels.secCol[2]}</th>
+            <th class="num">${labels.secCol[3]}</th>
+            <th class="num">${labels.secCol[4]}</th>
+            <th>${labels.secCol[5]}</th>
+          </tr>
+        </thead>
+        <tbody>${secRows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderCohortTable() {
+  const th = LANG === "zh"
+    ? `<tr>
+        <th>样本口径与敏感性检验分母</th>
+        <th class="num">计划分母</th>
+        <th class="num">原值低于2025紧急</th>
+        <th class="num">显著低于(&gt;10%)</th>
+        <th class="num">轻微低于(≤10%)</th>
+        <th class="num">高于(&gt;10% / ≤10%)</th>
+        <th class="num">10万精度低于 / 持平</th>
+        <th class="num">同型需求上升且低于</th>
+        <th class="num">2025紧急合计 → 2027完整合计</th>
+      </tr>`
+    : `<tr>
+        <th>Cohort Specification & Sensitivity Check</th>
+        <th class="num">Plans (N)</th>
+        <th class="num">Raw Below 2025 Urgent</th>
+        <th class="num">Below &gt;10%</th>
+        <th class="num">Minor Below ≤10%</th>
+        <th class="num">Above (&gt;10% / ≤10%)</th>
+        <th class="num">100k Round Below / Tie</th>
+        <th class="num">Below w/ Rising HNRP PIN</th>
+        <th class="num">Cohort Sum (2025 Urg → 2027 Full)</th>
+      </tr>`;
+
+  const trs = DATA.summary.map(s => {
+    const lbl = (COHORT_LABELS[s.cohort_spec] || {})[LANG] || s.cohort_spec;
+    return `
+      <tr>
+        <td><strong>${lbl}</strong><br><span class="muted mono">${s.cohort_spec}</span></td>
+        <td class="num"><strong>${s.denominator_plans}</strong></td>
+        <td class="num">${s.raw_below_2025_urgent} / ${s.denominator_plans}</td>
+        <td class="num"><strong>${s.raw_below_gt_10pct}</strong></td>
+        <td class="num">${s.raw_below_minor_le_10pct}</td>
+        <td class="num">${s.raw_above_gt_10pct} / ${s.raw_above_minor_le_10pct}</td>
+        <td class="num">${s.round100k_below_2025_urgent} / ${s.round100k_flat_ties}</td>
+        <td class="num">${s.below_with_consistent_hnrp_pin_rising}</td>
+        <td class="num">${fmtShortM(s.cohort_sum_2025_6_urgent)} → ${fmtShortM(s.cohort_sum_2027_full)} (${fmtPct(s.cohort_aggregate_pct_diff)})</td>
+      </tr>
+    `;
+  }).join("");
+  document.getElementById("cohortTable").innerHTML = `<thead>${th}</thead><tbody>${trs}</tbody>`;
+}
+
+function renderSectorTable() {
+  const secVal = document.getElementById("sectorSelect").value || "ALL";
+  const stVal = document.getElementById("sectorStatusSelect").value || "MATCHED_ONLY";
+
+  const rows = DATA.sectors.filter(s => {
+    if (secVal !== "ALL" && s.sector !== secVal) return false;
+    if (stVal === "MATCHED_ONLY" && s.pair_status !== "MATCHED") return false;
+    if (stVal === "BELOW_ONLY" && s.direction !== "BELOW_2025_URGENT") return false;
+    return true;
+  });
+
+  const th = LANG === "zh"
+    ? `<tr>
+        <th>国家</th>
+        <th>部门 (绝不跨部门相加)</th>
+        <th class="num">2025常规部门目标</th>
+        <th class="num">2025年6月紧急部门目标</th>
+        <th class="num">2027常规部门目标</th>
+        <th class="num">差值 / 比例 / 变化%</th>
+        <th>幅度分级</th>
+        <th class="num">2027部门需求(PIN)</th>
+        <th class="num">同国计划总行变化%</th>
+        <th>原表行号 (25_6 / 27_0)</th>
+      </tr>`
+    : `<tr>
+        <th>Country</th>
+        <th>Core Sector (Never Summed)</th>
+        <th class="num">2025 Full Sector</th>
+        <th class="num">June 2025 Urgent Sector</th>
+        <th class="num">2027 Full Sector</th>
+        <th class="num">Diff / Ratio / %</th>
+        <th>Magnitude Tier</th>
+        <th class="num">2027 Sector PIN</th>
+        <th class="num">Country Plan % Diff</th>
+        <th>Rows (25_6 / 27_0)</th>
+      </tr>`;
+
+  const trs = rows.map(s => {
+    const matched = s.pair_status === "MATCHED";
+    return `
+      <tr>
+        <td><strong>${cName(s)}</strong></td>
+        <td>${sName(s)}</td>
+        <td class="num">${fmtInt(s.sector_targeted_2025_full)}</td>
+        <td class="num">${fmtInt(s.sector_prioritized_2025_6_urgent)}</td>
+        <td class="num"><strong>${fmtInt(s.sector_targeted_2027_full)}</strong></td>
+        <td class="num">${matched ? `${fmtSignedInt(s.diff_2027full_minus_2025urgent)} (${Number(s.ratio_2027full_to_2025urgent).toFixed(2)}x / <strong>${fmtPct(s.pct_diff_2027full_vs_2025urgent)}</strong>)` : `<span class="muted">${s.pair_status}</span>`}</td>
+        <td>${matched ? tierBadge(s.magnitude_tier) : `<span class="pill pill-neutral">${s.pair_status}</span>`}</td>
+        <td class="num">${s.sector_pin_2027 !== null ? fmtInt(s.sector_pin_2027) : (LANG === "zh" ? "未知(空)" : "UNKNOWN")}</td>
+        <td class="num">${fmtPct(s.country_plan_level_pct_diff)}</td>
+        <td class="mono">${s.src_2025_6_row || "—"} / ${s.src_2027_0_row || "—"}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("sectorTable").innerHTML = `<thead>${th}</thead><tbody>${trs}</tbody>`;
+}
+
+function renderExclTable() {
+  const q = (document.getElementById("exclSearch").value || "").trim().toLowerCase();
+  const fVal = document.getElementById("exclFileSelect").value || "ALL";
+
+  const rows = DATA.exclusions.filter(e => {
+    if (fVal !== "ALL" && e.source_file !== fVal) return false;
+    if (q) {
+      const hay = `${e.plan_or_country} ${e.raw_name} ${e.exclusion_category} ${e.audit_reason} ${e.source_file}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const th = LANG === "zh"
+    ? `<tr>
+        <th>工作簿 / 工作表 / 行号</th>
+        <th>原表名称 (Raw Name)</th>
+        <th>类型</th>
+        <th>排除或核对类别</th>
+        <th class="num">原表目标 / 优先值</th>
+        <th>审计说明</th>
+      </tr>`
+    : `<tr>
+        <th>Workbook / Sheet / Row</th>
+        <th>Raw Plan Name</th>
+        <th>Type</th>
+        <th>Exclusion / Reconciliation Category</th>
+        <th class="num">Stored Targeted / Prioritized</th>
+        <th>Audit Reason</th>
+      </tr>`;
+
+  const trs = rows.map(e => `
+    <tr>
+      <td class="mono" style="font-size:0.76rem;"><strong>${e.source_file}</strong><br>'${e.sheet}' • Row ${e.row_number}</td>
+      <td><strong>${e.plan_or_country}</strong><br><span class="muted mono">${e.raw_name}</span></td>
+      <td class="mono">${e.plan_or_sector_type}</td>
+      <td><span class="pill pill-neutral">${e.exclusion_category}</span></td>
+      <td class="num">${e.stored_targeted || "—"} / ${e.stored_prioritized || "—"}</td>
+      <td>${e.audit_reason}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("exclTable").innerHTML = `<thead>${th}</thead><tbody>${trs}</tbody>`;
+}
+
+function renderSrcTable() {
+  const th = LANG === "zh"
+    ? `<tr>
+        <th>本地文件</th>
+        <th>原表标题与数据包</th>
+        <th>文件时间戳 vs 实际统计期</th>
+        <th class="num">字节数 & SHA-256</th>
+        <th>来源署名与公开链接</th>
+      </tr>`
+    : `<tr>
+        <th>Local File</th>
+        <th>Original Label & Package</th>
+        <th>File Timestamp vs. Statistical Period</th>
+        <th class="num">Bytes & Verified SHA-256</th>
+        <th>Owner, License & Public Source URL</th>
+      </tr>`;
+
+  const trs = DATA.sources.map(s => {
+    const pNote = (FILE_PERIOD_NOTES[s.local_file] || {})[LANG] || "";
+    return `
+      <tr>
+        <td class="mono"><strong>${s.local_file}</strong></td>
+        <td><strong>${s.original_label}</strong><br><span class="muted mono">${s.package}</span></td>
+        <td><span class="mono">last: ${s.timestamp_last}</span><br>${pNote}</td>
+        <td class="num">${fmtInt(s.bytes)} B<br><span class="muted" style="font-size:0.7rem;word-break:break-all;">${s.sha256}</span></td>
+        <td><strong>${s.owner}</strong> • ${s.license}<br><a href="${s.public_url}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.73rem;word-break:break-all;">${s.public_url}</a></td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("srcTable").innerHTML = `<thead>${th}</thead><tbody>${trs}</tbody>`;
+}
+
+function setLang(lang) {
+  LANG = lang;
+  if (lang === "zh") {
+    history.replaceState(null, "", "#zh");
+  } else {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  renderAll();
+}
+
+function renderAll() {
+  renderStaticCopy();
+  renderChartAndTable();
+  renderCohortTable();
+  renderSectorTable();
+  renderExclTable();
+  renderSrcTable();
+}
+
+renderAll();
+</script>
+</body>
+</html>

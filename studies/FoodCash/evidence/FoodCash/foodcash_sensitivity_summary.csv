@@ -1,0 +1,5 @@
+specification,matched_food_countries_n,below_2025_6_urgent_n,urgent_potentially_flippable_by_mpca_n,urgent_flippable_countries,urgent_mpca_arithmetically_insufficient_n,urgent_insufficient_countries,urgent_mpca_unidentifiable_n,urgent_unidentifiable_countries,below_2025_full_n,full2025_potentially_flippable_by_mpca_n,full2025_flippable_countries,full2025_mpca_arithmetically_insufficient_n,full2025_mpca_unidentifiable_n
+primary_extreme_asymmetric_14_hnrp,14,4,1,Mali,2,Afghanistan; Sudan,1,Burkina Faso,9,2,Cameroon; Ukraine,6,1
+strict_hnrp_label_all_files_12_excl_HRP,12,4,1,Mali,2,Afghanistan; Sudan,1,Burkina Faso,8,1,Ukraine,6,1
+coarse_rounding_100k_extreme_14,14,4,1,Mali,2,Afghanistan; Sudan,1,Burkina Faso,9,2,Cameroon; Ukraine,6,1
+symmetric_net_mpca_increment_14,14,4,1,Mali,2,Afghanistan; Sudan,1,Burkina Faso,9,0,None,7,2
