@@ -1,0 +1,20 @@
+test,members,size,need,targeted,prioritized,gap,target_fraction,priority_fraction,gap_minus_18_targets
+top 1,Sudan,1,10303775,2858906,2438825,7444869,0.27746199815116307,0.2366923773083166,-12940273
+top 2,Sudan | Democratic Republic of the Congo,2,17680432,3723820,3229679,13956612,0.21061815684141655,0.18266968816146573,-6428530
+top 3,Sudan | Democratic Republic of the Congo | Yemen,3,23714841,5108541,3855586,18606300,0.21541535952106952,0.1625811448619875,-1778842
+top 4,Sudan | Democratic Republic of the Congo | Yemen | Afghanistan,4,29955593,5850870,4597915,24104723,0.19531811638647914,0.15349103588101226,3719581
+top 5,Sudan | Democratic Republic of the Congo | Yemen | Afghanistan | Syrian Arab Republic,5,36473959,9631005,6784049,26842954,0.2640515387978585,0.18599705614627685,6457812
+top 6,Sudan | Democratic Republic of the Congo | Yemen | Afghanistan | Syrian Arab Republic | Myanmar,6,39614914,12263140,8379176,27351774,0.30955866772801777,0.21151569330681874,6966632
+top 7,Sudan | Democratic Republic of the Congo | Yemen | Afghanistan | Syrian Arab Republic | Myanmar | South Sudan,7,42540981,13402071,9299755,29138910,0.3150390678578851,0.21860697100520554,8753768
+top 8,Sudan | Democratic Republic of the Congo | Yemen | Afghanistan | Syrian Arab Republic | Myanmar | South Sudan | Ukraine,8,43233609,13845242,9677253,29388367,0.3202425686923338,0.2238363445438941,9003225
+all available with need,Afghanistan | Burkina Faso | Democratic Republic of the Congo | Central African Republic | Cameroon | Colombia | Mali | Myanmar | Mozambique | Papua New Guinea | Occupied Palestinian Territory | Sudan | South Sudan | Syrian Arab Republic | Chad | Ukraine | Yemen,17,53812350,19012665,13094259,34799685,0.3533141555795277,0.2433318559772989,14414543
+HNRPs with need,Sudan | Democratic Republic of the Congo | Yemen | Afghanistan | Syrian Arab Republic | Myanmar | South Sudan | Ukraine | Colombia | Chad | Mali | Occupied Palestinian Territory | Burkina Faso | Mozambique | Cameroon | Central African Republic,16,53389883,18933414,13015008,34456469,0.3546255008650234,0.24377292604293588,14071327
+other HNRPs with need,Syrian Arab Republic | Myanmar | South Sudan | Ukraine | Colombia | Chad | Mali | Occupied Palestinian Territory | Burkina Faso | Mozambique | Cameroon | Central African Republic,12,23434290,13082544,8417093,10351746,0.5582650039749444,0.3591784944199291,-10033396
+2026 need rank,Sudan | Yemen | Afghanistan | Syrian Arab Republic,4,29097302,8766091,5993195,20331211,0.3012681725611536,0.20597081475114085,-53931
+2027 overall target rank,Sudan | Yemen | Democratic Republic of the Congo | Myanmar,4,26855796,7740676,5450713,19115120,0.2882311140582093,0.2029622581285619,-1270022
+2027 requirements in USD,Occupied Palestinian Territory | Sudan | Syrian Arab Republic | Ukraine,4,18734000,8085536,6005781,10648464,0.4315968826732145,0.3205818832070033,-9736678
+2027 education need rank,Sudan | Democratic Republic of the Congo | Syrian Arab Republic | Afghanistan,4,30439550,8246284,6158142,22193266,0.2709068957983939,0.20230726144111855,1808124
+replace Sudan,Democratic Republic of the Congo | Yemen | Afghanistan | Syrian Arab Republic,4,26170184,6772099,4345224,19398085,0.25877154703994437,0.16603719714007362,-987057
+replace Democratic Republic of the Congo,Sudan | Yemen | Afghanistan | Syrian Arab Republic,4,29097302,8766091,5993195,20331211,0.3012681725611536,0.20597081475114085,-53931
+replace Yemen,Sudan | Democratic Republic of the Congo | Afghanistan | Syrian Arab Republic,4,30439550,8246284,6158142,22193266,0.2709068957983939,0.20230726144111855,1808124
+replace Afghanistan,Sudan | Democratic Republic of the Congo | Yemen | Syrian Arab Republic,4,30233207,8888676,6041720,21344531,0.2940037423089122,0.19983721872443105,959389

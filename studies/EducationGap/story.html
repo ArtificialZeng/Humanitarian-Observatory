@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Education in the 2027 humanitarian plans</title>
+<style>
+:root{--ink:#172f3c;--teal:#006c68;--rust:#ae431d;--faint:#e4e8e1;--line:#c7cec9;--paper:#faf9f4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.56 system-ui,-apple-system,'PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1060px,92%);margin:auto}header,.tools,.line,.legend,.split{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:2px solid}button{border:1px solid var(--ink);border-radius:5px;color:inherit;background:transparent;cursor:pointer;font:inherit;font-size:14px;padding:7px 14px}button[aria-pressed=true]{background:var(--ink);color:white}
+small,.tag{font-weight:650;letter-spacing:1.2px;text-transform:uppercase;font-size:12px}.tag{color:var(--rust)}
+h1,h2{font-family:Georgia,'Songti SC',serif;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(37px,5.9vw,68px);max-width:1000px;margin:14px 0 18px}h2{font-size:clamp(26px,3.8vw,40px);margin:10px 0 14px}p{margin:12px 0;max-width:83ch}
+section{padding:34px 0;border-bottom:1px solid var(--line)}.deck{font-size:clamp(18px,2.3vw,22px);max-width:74ch}.note,footer{font-size:14px;color:#465d65}.paper{background:white;border:1px solid var(--line);border-radius:8px;padding:clamp(13px,3vw,30px);margin:24px 0 8px}.legend{justify-content:flex-start;gap:20px;font-size:15px}.first{color:var(--rust)}.second{color:var(--teal)}.track{height:21px;background:#edf0ec;border-radius:2px}.track i{display:block;height:100%;background:var(--rust);border-radius:2px}.track i.o{background:var(--teal)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:21px}.metric{display:grid;grid-template-columns:1fr 84px;align-items:center;gap:4px 15px}.metric strong{font-size:25px;text-align:right}.metric b{grid-column:span 2;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:16px}
+.controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:20px;padding-top:15px}input{width:100%;accent-color:var(--rust)}.controls label{font-weight:600;font-size:15px}.note{line-height:1.55}#members{font-size:15px;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.big{font-size:36px;line-height:1.2;font-family:Georgia,serif;color:var(--rust)}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}tr.feature{background:#f9ede4}td:first-child{padding-left:7px}a{color:#005d66;text-underline-offset:3px}
+.tools{margin:14px 0}.stripe{background:var(--ink);color:#fff;border-radius:7px;margin-top:20px;padding:20px 24px}footer{padding:24px 0 52px}.strip{display:flex;gap:4px;height:64px;align-items:flex-start;margin:10px 0 0}.strip button{height:100%;padding:0;flex:1;border:0;display:flex;flex-direction:column;align-items:center;font-size:12px;justify-content:flex-start}.strip button i{background:#c6d2d1;display:block;width:100%;border-top:2px solid #65777b}.strip button.on i{background:var(--rust);border-color:var(--rust)}.strip button:hover i{background:#8f7256}.strip button span{margin-top:3px}.rate{font-weight:650;color:var(--teal)}.feature .rate{color:var(--rust)}
+@media(max-width:710px){.grid,.bars,.controls{grid-template-columns:1fr;gap:16px}.note{font-size:13px}section{padding:24px 0}table,th{font-size:12px}td,th{padding:8px 3px}td:first-child{padding-left:2px}header{gap:5px}.tag,small{font-size:10px;letter-spacing:.65px}.optional{display:none}.strip{gap:2px}.metric strong{font-size:22px}.metric{grid-template-columns:1fr 73px}button{font-size:13px;padding:6px 10px}.legend{font-size:13px;gap:12px}.paper{margin-top:15px}.big{font-size:30px}}
+@media(max-width:410px){td:first-child{max-width:102px;overflow-wrap:anywhere}.tag{letter-spacing:.35px}.tiny{display:none}table,th{font-size:11px}header small{max-width:70%}.metric b{font-size:14px}}
+@media print{button,.controls,.strip{display:none}.paper,.grid,tr{break-inside:avoid}body{font-size:12pt}*{print-color-adjust:exact}}
+</style></head><body><header><small id="label"></small><button id="lang"></button></header><main id="main"></main><footer id="foot"></footer>
+<script>
+const d=/*DATA*/, $=s=>document.getElementById(s), fmt=v=>Number(v).toLocaleString('en-US'), pct=v=>(v*100).toFixed(1)+'%', pp=v=>(Math.abs(v)*100).toFixed(1), norm=v=>v===undefined||v===''?'—':fmt(v);
+let zh=location.hash==='#zh', k=4,equal=false,all=false
+const t=(a,b)=>zh?b:a, name=r=>zh?r.zh:r.plan, th=a=>'<thead><tr>'+a.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>'
+function group(){
+ const g=d.groups[k-1],a=equal?'overall_equal':'general_rate',b=equal?'edu_equal':'edu_rate'
+ $('amount').innerText=t('Largest '+k+' vs remaining '+(16-k),'前 '+k+' 份与其余 '+(16-k)+' 份')
+ $('legend').innerHTML='<b class="first">■ '+t('Largest '+k,'前 '+k+' 份')+'</b><b class="second">■ '+t('Other '+(16-k),'其余 '+(16-k)+' 份')+'</b>'
+ function block(label,key){return '<div class="metric"><b>'+label+'</b>'+['a','b'].map((x,i)=>'<div class="track"><i class="'+(i?'o':'')+'" style="width:'+pct(g[x+'_'+key])+'"></i></div><strong class="'+(i?'second':'first')+'">'+pct(g[x+'_'+key])+'</strong>').join('')+'</div>'}
+ $('bars').innerHTML=block(t('Overall plan target ÷ need','计划总体目标 ÷ 总体需求'),a)+block(t('Education target ÷ need','教育目标 ÷ 教育需求'),b)
+ $('members').innerText=t('Larger group includes ','高需求组包括 ')+d.rows.filter(r=>r.type==='HNRP'&&r.need).slice(0,k).map(name).join(t(', ','、'))
+ $('difference').innerText=t('The education share is '+pp(g['b_'+b]-g['a_'+b])+' percentage points lower in the larger group.','高需求组的教育目标占比低 '+pp(g['b_'+b]-g['a_'+b])+' 个百分点。')
+ $('eq').innerText=t('Weight plans equally','计划等权');$('eq').setAttribute('aria-pressed',equal);$('sum').innerText=t('Pool counts','合并人数');$('sum').setAttribute('aria-pressed',!equal)
+ $('cut').value=k
+ $('choices').innerHTML=d.groups.map((q,i)=>'<button class="'+(k===i+1?'on':'')+'" onclick="k='+(i+1)+';group()" aria-label="'+t('Top ','前 ')+(i+1)+'"><i style="height:'+Math.round(110*Math.abs(q[equal?'equal_difference':'education_difference']))+'px"></i><span>'+(i+1)+'</span></button>').join('')
+}
+function plans(){
+ $('table').innerHTML='<table>'+th([t('Plan','计划'),t('Need','需求'),t('Target','目标'),t('Share','占比'),'<span class="optional">'+t('Prioritized','优先人数')+'</span>','<span class="tiny">'+t('Row','行号')+'</span>'])+'<tbody>'+d.rows.filter(r=>all||r.type==='HNRP'&&r.need).map((r,i)=>'<tr class="'+(i<4?'feature':'')+'"><td>'+name(r)+(r.type==='FA'?' *':'')+'</td><td>'+norm(r.need)+'</td><td>'+norm(r.targeted)+'</td><td class="rate">'+(r.need?pct(r.target_fraction):'—')+'</td><td class="optional">'+norm(r.prioritized)+'</td><td class="tiny">'+norm(r.sector_row)+'</td></tr>').join('')+'</tbody></table>'
+ $('all').innerText=all?t('Show the 16 matched plans','只看可比较的 16 份'):t('Include missing rows and flash appeal','显示缺项及紧急呼吁')
+}
+function render(){
+ document.documentElement.lang=t('en','zh-CN')
+ $('label').innerText=t('Humanitarian planning   /   2027 outlook','人道援助计划   /   2027 年展望')
+ $('lang').innerText=t('简体中文','English')
+ document.title=t('The education gap in 2027 humanitarian plans','2027 年人道援助计划里的教育差距')
+ $('main').innerHTML=`
+ <section><div class="tag">${t('Independent analysis · December 2026','独立分析 · 2026 年 12 月')}</div>
+ <h1>${t('Similar targets overall. A wide divide in education.','总体目标比例接近，教育相差 36 个百分点')}</h1>
+ <p class="deck">${t('In the four largest comparable humanitarian plans, education targets cover 19.5% of estimated education need. In the other twelve they cover 55.8%. Both groups aim to reach about 63% of people in need overall.','在可比较的 16 份国家人道援助计划中，需求人数最多的四份计划，教育目标人数占教育需求的 19.5%。其余十二份为 55.8%。两组各自的总体目标人数均占需求的约 63%。')}</p>
+ <p class="note">${t('These are targets in the UN and partners’ 2027 appeal. Actual assistance, attendance and funding cannot be read from these numbers.','这些数字来自联合国及合作伙伴的 2027 年计划。实际获援、就学和资金到位情况均须另行统计。')}</p>
+ <div class="paper"><div id="legend" class="legend"></div><div class="bars" id="bars" aria-live="polite"></div>
+ <p id="difference"></p><div class="controls"><label><span id="amount"></span><input type="range" id="cut" min="1" max="15" value="${k}"></label><div><button id="sum"></button> <button id="eq"></button></div></div>
+ <p id="members"></p><div class="strip" id="choices"></div>
+ <p class="note">${t('Choose a cutoff above. Each bar points down by the gap in education target shares. The larger plans have a lower share at all 15 cutoffs. These comparisons reuse the same 16 plans.','可调节滑块，也可点击每一种分法。向下的条越长，教育目标占比差距越大。15 种分法中，高需求组的占比均较低。每次使用的都是同一批计划。')}</p></div>
+ <p class="note">${t('Sorted by overall people in need. Pool counts divides combined targets by combined need in each group. Equal weights average plan percentages. The sections below use the original four versus twelve split.','按总体需求人数从高到低排序。合并人数时，组内目标人数之和除以需求人数之和。计划等权时，取各计划占比的平均数。下文均使用四份与十二份的原始分组。')}</p></section>
+ <section><div class="tag">01 / ${t('The four largest plans','四份最大计划')}</div><h2>${t('What the targets leave out','目标与需求之间的差额')}</h2>
+ <div class="grid"><div><strong class="big">29,955,593</strong><p>${t('people are estimated to need education assistance in Sudan, the Democratic Republic of the Congo, Yemen and Afghanistan. The plans target 5,850,870, of whom 4,597,915 are prioritized.','人被列为教育援助需求人口，分布在苏丹、刚果民主共和国、也门和阿富汗。教育目标为 5,850,870 人，其中优先人数为 4,597,915。')}</p></div><div><strong class="big">24,104,723</strong><p>${t('is the difference between need and target in these four plans. It exceeds the combined education targets of all 18 reporting rows (20,385,142). The comparison is specific to this workbook.','人是四份计划教育需求与目标的差额。这个数字超过原表中有教育目标的全部 18 行合计的 20,385,142 人。比较范围限于这份工作簿。')}</p></div></div>
+ <div class="stripe">${t('A test of the headline. Rank the plans by 2026 overall need instead. Syria replaces the Democratic Republic of the Congo, and the difference falls 53,931 short of the 18 targets. The lower education share persists. Rank by 2027 requested dollars and the four-plan gap is 10.65 million.','换用 2026 年的总体需求排序，叙利亚取代刚果民主共和国。此时差额比 18 项教育目标的总和少 53,931 人。高需求组的教育目标占比依然更低。若按 2027 年申请资金排序，四份计划的差额为 1,065 万人。')}</div></section>
+ <section><div class="tag">02 / ${t('Across sectors','跨领域检验')}</div><h2>${t('The divide also appears in protection and shelter','保护和住所领域也有类似差距')}</h2>
+ <table>${th([t('Sector','领域'),t('Top four','前四份'),t('Others','其余'),t('Lower at','较低的分法')])}<tbody>${d.sectors.map(r=>'<tr><td>'+t(r.name,r.zh)+'</td><td class="first">'+pct(r.a_rate)+'</td><td class="second">'+pct(r.b_rate)+'</td><td>'+r.lower+' / 15</td></tr>').join('')}</tbody></table>
+ <p class="note">${t('The last column counts cutoffs where the higher-need group had a smaller target share. Each sector has its own denominator. Nutrition has ten comparison plans, the others twelve. People can appear in more than one sector.','最后一列统计高需求组目标占比较低的分法。各领域分母不同，营养领域的对照组有十份计划，其他领域有十二份。同一人可能出现在多个领域，不能相加。')}</p></section>
+ <section><div class="tag">03 / ${t('Source audit','原始数据')}</div><div class="tools"><h2>${t('Education, plan by plan','逐项核对教育数据')}</h2><button id="all"></button></div><div id="table"></div>
+ <p class="note">${t('Of 21 Humanitarian Needs and Response Plans (HNRPs), four have no education row and Venezuela has no education need estimate. Papua New Guinea (*) is a flash appeal. All 18 reported targets enter only the scale comparison. The source row refers to worksheet two. Dashes indicate unavailable values.','21 份人道需求与响应计划中，四份没有教育行，委内瑞拉缺少教育需求值。巴布亚新几内亚（*）为紧急呼吁。18 项目标只用于规模比较。行号指原始工作簿的第二张表，横线表示未提供。')}</p></section>
+ <section><h2>${t('Reading the comparison','如何理解这项对照')}</h2><p>${t('This is an exploratory comparison. The four-plan split was chosen after reviewing the table. Removing one plan at a time from its group leaves an education gap of 32.0 to 40.6 percentage points. Changing the ranking to last year’s need narrows it to 9.6 points among the plans common to both years.','这是探索性分析。四份计划的切点是在查看数据后选定。每次从原组删去任意一份计划，教育差距仍有 32.0 至 40.6 个百分点。只看两年共有的计划并改用上年的需求排序，差距缩小到 9.6 个百分点。')}</p>
+ <p>${t('Needs assessments and operational constraints differ. Education and overall targets refer to different populations. These comparisons cannot tell us why targets differ or how many children are out of school.','各地需求评估与执行条件不同，教育需求人群和计划总体人群也不同。数据无法解释目标差异的成因，也无法据此计算失学儿童人数。')}</p></section>`
+ $('foot').innerHTML=t('Source · OCHA HQ, Global Humanitarian Overview 2027, CC BY. Independent extraction, comparisons and translation. Snapshot taken 21 December 2026 UTC.','来源 · 联合国人道事务协调厅《2027 年全球人道主义概览》，CC BY。独立提取、计算及翻译。数据取于 2026 年 12 月 21 日 UTC。')+'<p><a href="https://humanitarianaction.info/article/gho-2027-at-a-glance">'+t('Overview','概览')+'</a> · <a href="https://data.humdata.org/dataset/global-humanitarian-overview-2027">HDX</a> · <a href="'+d.url+'">'+t('Live spreadsheet','在线数据表')+'</a></p>'
+ $('cut').oninput=e=>{k=+e.target.value;group()};$('eq').onclick=()=>{equal=true;group()};$('sum').onclick=()=>{equal=false;group()};$('all').onclick=()=>{all=!all;plans()};group();plans()
+}
+$('lang').onclick=()=>{zh=!zh;history.replaceState(null,'',zh?'#zh':'#en');render()};render()
+</script></body></html>
