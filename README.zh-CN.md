@@ -2,12 +2,13 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [AI4Science](https://github.com/ArtificialZeng/ArtificialZeng/blob/main/README.zh-CN.md)
 
-## 粮食援助、目标与发放
+## 粮食危机、援助目标与发放
 
-**本仓库共 5 个专题** · 先看世界粮食计划署八国发放记录，再比较计划目标与统计口径。
+**本仓库共 6 个专题** · 从苏丹粮食危机预测的覆盖范围入手，再看世界粮食计划署的发放记录与援助目标。
 
 | 研究 | 主要发现 | 证据 |
 | --- | --- | --- |
+| [苏丹粮食危机预测中的两个分母](studies/SudanForecast/README.zh-CN.md) | 苏丹有预测的地区在 2026 年 6 至 9 月预计有 5,574,078 人处于 IPC 阶段 3 及以上，占当地人口的 67%。国家级表格以全国人口为分母，列为 12%。 | [CSV](studies/SudanForecast/data.csv) |
 | [援助覆盖人数增加，发放粮食吨数减少](studies/AidVolume/README.zh-CN.md) | 世界粮食计划署在阿富汗的各类援助年度去重覆盖人数从 2024 年到 2025 年增加 **5.01%**，发放的粮食吨数却减少 **39.22%**。 | [CSV](studies/AidVolume/evidence/country_year_16rows.csv) · [离线报告](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidVolume/evidence/AidVolume.html) · [证据包 ZIP](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidVolume/AidVolume-evidence.zip) |
 | [援助总目标与粮食目标为何反向变化？](studies/AidFloor/README.zh-CN.md) | 21 份匹配的国家计划中，**18 份**的 2027 年完整目标高于 2025 年 6 月的紧急优先目标。苏丹总目标增加 29.3%，粮食安全目标减少 22.6%。 | [CSV](studies/AidFloor/evidence/AidFloor/aidfloor_paired_hnrp.csv) · [离线报告](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidFloor/evidence/AidFloor/AidFloor.html) · [证据包 ZIP](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/AidFloor/AidFloor-evidence.zip) |
 | [把多用途现金都算进来，能补足粮援目标吗？](studies/FoodCash/README.zh-CN.md) | 与 2025 年 6 月的紧急粮援目标相比，即便采用最宽松的现金折算假设，苏丹仍差 **357,460** 人，阿富汗仍差 **2,120,154** 人。 | [CSV](studies/FoodCash/evidence/FoodCash/foodcash_country_bounds.csv) · [离线报告](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/FoodCash/evidence/FoodCash/FoodCash.html) · [证据包 ZIP](https://github.com/ArtificialZeng/Humanitarian-Observatory/raw/refs/heads/main/studies/FoodCash/FoodCash-evidence.zip) |
@@ -35,7 +36,7 @@
 
 ## 复算结果
 
-下载[仓库压缩包](https://github.com/ArtificialZeng/Humanitarian-Observatory/archive/refs/heads/main.zip)后，在本地打开 HTML。用 Python 3.10 或更新版本从解压目录运行下列检查。各专题列有来源版本、指标定义和完整重建步骤。
+下载[仓库压缩包](https://github.com/ArtificialZeng/Humanitarian-Observatory/archive/refs/heads/main.zip)后，在本地打开 HTML。用 Python 3.10 或更新版本从解压目录运行下列检查。教育援助专题列有来源版本、指标定义和重建步骤。
 
 ~~~sh
 (cd studies/EducationGap && python3 verify.py)
