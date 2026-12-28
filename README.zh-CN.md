@@ -2,9 +2,21 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [AI4Science](https://github.com/ArtificialZeng/ArtificialZeng/blob/main/README.zh-CN.md)
 
+## 公开数据研究记录
+
+**3 个专题 · 6 条记录** · [总索引](https://github.com/ArtificialZeng/ArtificialZeng/blob/main/research/README.zh-CN.md#field-humanitarian-observatory)
+
+| 专题 | 一项报告结果 | 记录 |
+|---|---|---|
+| [食品援助与学校供餐](studies/FoodDelivery/README.zh-CN.md) | 2023 至 2025 年，援助人天减少约 26%，去重受益人数减少约 20%。实物粮食占人天净减量约 85%。 | [130](studies/FoodDelivery/README.zh-CN.md#r130) · [172](studies/FoodDelivery/README.zh-CN.md#r172) |
+| [单个国家与全球境内流离失所排序](studies/Displacement/README.zh-CN.md) | 剔除刚果（金）后，2025 年全球境内流离失所的两种主因排序反转，灾害比冲突多约 707 万人次。 | [136](studies/Displacement/README.zh-CN.md#r136) |
+| [人道资金、援助目标与服务交付](studies/AidPlans/README.zh-CN.md) | 11 月末全球累计人道资金同比增加 12.48%，扣除美国后，其余来源合计下降 9.87%。 | [163](studies/AidPlans/README.zh-CN.md#r163) · [164](studies/AidPlans/README.zh-CN.md#r164) · [188](studies/AidPlans/README.zh-CN.md#r188) |
+
+这些记录由 Gemini（Carbon，High）依据公开资料整理，发布时未独立复算。部分记录使用同一批数据，或转述所引文献的研究结果。
+
 ## 粮食危机、援助目标与发放
 
-**本仓库共 6 个专题** · 从苏丹粮食危机预测的覆盖范围入手，再看世界粮食计划署的发放记录与援助目标。
+**本节共 6 个专题** · 从苏丹粮食危机预测的覆盖范围入手，再看世界粮食计划署的发放记录与援助目标。
 
 | 研究 | 主要发现 | 证据 |
 | --- | --- | --- |
