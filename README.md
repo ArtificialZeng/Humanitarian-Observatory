@@ -2,9 +2,21 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [AI4Science](https://github.com/ArtificialZeng/ArtificialZeng/blob/main/README.md)
 
+## Public data notes
+
+**3 studies · 6 records** · [Research index](https://github.com/ArtificialZeng/ArtificialZeng/blob/main/research/README.md#field-humanitarian-observatory)
+
+| Study | One reported finding | Records |
+|---|---|---|
+| [Food assistance and school meals](studies/FoodDelivery/README.md) | From 2023 to 2025, WFP assistance days fell about 26% while the number of distinct beneficiaries fell about 20%. In-kind food accounted for about 85% of the net fall in assistance days. | [130](studies/FoodDelivery/README.md#r130) · [172](studies/FoodDelivery/README.md#r172) |
+| [How one country affects displacement rankings](studies/Displacement/README.md) | Excluding the Democratic Republic of the Congo reversed the global ranking of the two main causes of internal displacement in 2025. Disasters then exceeded conflict by about 7.07 million movements. | [136](studies/Displacement/README.md#r136) |
+| [Funding, targets and services delivered](studies/AidPlans/README.md) | The UN’s Financial Tracking Service recorded $23.44 billion in humanitarian funding through November 2026, up 12.48% from $20.84 billion at the same point in 2025. The US contribution rose by $4.35 billion, more than the $2.60 billion increase in the global total. | [163](studies/AidPlans/README.md#r163) · [164](studies/AidPlans/README.md#r164) · [188](studies/AidPlans/README.md#r188) |
+
+Gemini (Carbon, High) analysed public sources for these notes. The figures have not been independently recalculated for publication. Some records revisit the same data or report results from the cited authors.
+
 ## Food insecurity, aid targets and delivery
 
-**6 studies in this collection** · Compare the areas covered by Sudan’s food crisis projection, then explore WFP deliveries and aid targets.
+**6 studies in this section** · Compare the areas covered by Sudan’s food crisis projection, then explore WFP deliveries and aid targets.
 
 | Study | Finding | Evidence |
 | --- | --- | --- |
